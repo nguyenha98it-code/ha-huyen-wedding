@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Thiệp hồng Hà Huyền</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;
   --paper:#f2e8de;--paper2:#ead9cb;--red:#8e1b1f;--red2:#6e1216;--ink:#3b2624;--soft:#8a6a62;--gold:#b98a4e;--line:#d9c3b3;
@@ -71,9 +71,19 @@ a.go{position:relative;z-index:3;color:var(--red);font-style:italic;text-decorat
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 #door .seal span{font-size:22px;font-style:italic;letter-spacing:.02em}
 #door .seal em{font-size:15px;opacity:.75}
-#door.open .lf{transform:translateX(-101%)}#door.open .rt{transform:translateX(101%)}
-#door.open .seal{opacity:0;transform:translate(-50%,-50%) scale(1.4)}
+
+#door.open .seal{opacity:0;transition:opacity .5s}
 #door.gone{display:none}
+#door{perspective:1800px;perspective-origin:0 50%}
+#door .pages{position:absolute;inset:0;background:var(--paper);box-shadow:inset 18px 0 30px -18px rgba(60,20,20,.35);transition:opacity .6s ease .9s}
+#door .book{position:absolute;inset:0;transform-origin:0 50%;transform-style:preserve-3d;backface-visibility:hidden;
+  background:var(--red);background-image:repeating-linear-gradient(0deg,transparent 0 46px,rgba(0,0,0,.12) 46px 48px),repeating-linear-gradient(90deg,transparent 0 46px,rgba(0,0,0,.12) 46px 48px);
+  box-shadow:inset 14px 0 0 #6e1216,inset 17px 0 0 #b9893f,inset 0 0 0 10px rgba(0,0,0,.08),inset 0 0 0 12px #b9893f;
+  transition:transform 1.6s cubic-bezier(.6,.02,.25,1),box-shadow 1.6s}
+#door .book::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.35));opacity:0;transition:opacity 1.6s}
+#door.open .book{transform:rotateY(-178deg)}
+#door.open .book::after{opacity:1}
+#door.open .pages{opacity:0}
 #fw{position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none}
 
 /* ===== thanh dưới ===== */
@@ -247,9 +257,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 @keyframes flap{to{transform:scaleY(-.6)}}
 .flow{animation:flow 2.4s linear infinite}.flow.f2{animation-duration:3.4s}
 @keyframes flow{to{stroke-dashoffset:-48}}
-.proc .lg1,.proc .lg2{transform-box:fill-box;transform-origin:50% 0;animation:stepA .7s linear infinite}
-.proc .lg2{animation-name:stepB}
-.proc .pbody{animation:pbob .35s ease-in-out infinite alternate}
+#proc .lg1,#proc .lg2{transform-box:fill-box;transform-origin:50% 0;animation:stepA .7s linear infinite}
+#proc .lg2{animation-name:stepB}
+#proc .pbody{animation:pbob .35s ease-in-out infinite alternate}
 .kbob{animation:pbob .35s ease-in-out .1s infinite alternate}
 @keyframes pbob{to{transform:translateY(-1.6px)}}
 
@@ -310,17 +320,26 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 @keyframes moonGlow{0%,100%{box-shadow:0 0 30px 10px rgba(248,214,140,.45)}50%{box-shadow:0 0 44px 16px rgba(248,214,140,.6)}}
 .art svg{max-height:56vh}
 
-.script,.names{font-family:"Great Vibes","Cormorant Garamond",cursive!important;font-style:normal!important;font-weight:400}
-.names{font-size:clamp(54px,16vw,76px)!important;line-height:.95!important;display:flex;flex-direction:column;align-items:center}
-.names .amp{font-size:.55em;color:var(--gold);margin:-2px 0 -4px}
-h1.script{font-size:clamp(56px,16vw,74px)}
-.cover .foot h2.script{font-size:clamp(46px,13vw,58px)}
-#door .seal span.script{font-size:30px}
-.names-it{font-family:"Great Vibes","Cormorant Garamond",cursive;font-style:normal}
+.script,.names{font-family:"Dancing Script","Cormorant Garamond",cursive!important;font-style:normal!important;font-weight:600;letter-spacing:.005em}
+.names{font-size:clamp(48px,14vw,66px)!important;line-height:1.05!important;display:flex;flex-direction:column;align-items:center}
+.names .amp{font-size:.6em;color:var(--gold);margin:0;font-weight:500}
+h1.script{font-size:clamp(50px,14vw,64px)}
+.cover .foot h2.script{font-size:clamp(40px,11vw,50px)}
+#door .seal span.script{font-size:28px}
+.names-it{font-family:"Dancing Script","Cormorant Garamond",cursive;font-style:normal}
 .write{display:inline-block;clip-path:inset(-20% 100% -20% 0);padding:0 .12em}
 .in .write{animation:write 1.6s cubic-bezier(.5,.1,.3,1) var(--wd,0s) forwards}
 @keyframes write{to{clip-path:inset(-20% -5% -20% -5%)}}
 @media (prefers-reduced-motion:reduce){.write{clip-path:none!important}}
+
+.walkL,.walkR{opacity:0}
+.in .walkL{animation:walkL 3s cubic-bezier(.3,.1,.3,1) .5s both}
+.in .walkR{animation:walkR 3s cubic-bezier(.3,.1,.3,1) .5s both}
+@keyframes walkL{0%{opacity:0;transform:translateX(-120px)}12%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes walkR{0%{opacity:0;transform:translateX(120px)}12%{opacity:1}100%{opacity:1;transform:none}}
+.in .walkL .fig.act-walk .leg.l,.in .walkL .fig.act-walk .arm.r,.in .walkR .fig.act-walk .leg.l,.in .walkR .fig.act-walk .arm.r{animation:stepA .84s ease-in-out .5s 4 both}
+.in .walkL .fig.act-walk .leg.r,.in .walkL .fig.act-walk .arm.l,.in .walkR .fig.act-walk .leg.r,.in .walkR .fig.act-walk .arm.l{animation:stepB .84s ease-in-out .5s 4 both}
+.in .walkL .fig.act-walk .f-walk,.in .walkR .fig.act-walk .f-walk{animation:bobw .42s ease-in-out .5s 8 both}
 
 @media (max-height:720px){.art svg{max-height:46vh}.cover .art svg{max-height:34vh}.names{font-size:clamp(42px,8.5vh,76px)!important}h1.script{font-size:clamp(44px,9vh,74px)}}
 @media (max-height:700px){.art svg{width:min(88%,420px)}.pg{padding-top:calc(env(safe-area-inset-top,0px) + 24px)}}
@@ -392,8 +411,10 @@ h1.script{font-size:clamp(56px,16vw,74px)}
 </svg>
 
 <div id="door" role="button" tabindex="0" aria-label="Mở thiệp">
-  <div class="lf"></div><div class="rt"></div>
+  <div class="pages"></div>
+  <div class="book">
   <div class="seal"><span class="script">Trịnh Hà &amp; Ngọc Huyền</span><b>囍</b><em>Chạm để mở thiệp</em></div>
+  </div>
 </div>
 
 <canvas id="fw" aria-hidden="true"></canvas>
@@ -409,9 +430,11 @@ h1.script{font-size:clamp(56px,16vw,74px)}
       <svg viewBox="0 0 400 250" class="cut">
         <g class="drop"><use href="#roof" x="-10" y="10" width="230" height="94"/></g>
         <g class="rise" style="--dl:.3s"><rect x="18" y="104" width="44" height="80" fill="#efe2d4"/><path d="M24 112h32v64h-32z" fill="none" stroke="#c9ad96" stroke-width="2"/><path d="M24 128h32M24 144h32M24 160h32M40 112v64" stroke="#c9ad96" stroke-width="1.5"/></g>
-        <g class="rise" style="--dl:.4s"><ellipse cx="96" cy="192" rx="28" ry="7" fill="#6e1216"/><path d="M70 170q26-10 52 0v22h-52z" fill="#8e1b1f"/></g>
-        <g class="fromL" style="--dl:.6s"><use href="#bride" x="148" y="56" width="70" height="188" data-act="walk" data-look="r"/></g>
-        <g class="fromR" style="--dl:.6s"><use href="#groom" x="192" y="52" width="72" height="194" data-act="walk" data-look="l"/></g>
+        <g class="rise" style="--dl:.2s"><path d="M0 230H400V242H0Z" fill="#efe2d4"/><path d="M0 230H400" stroke="#d9c3b3" stroke-width="1.5"/></g>
+        <g class="rise" style="--dl:.4s"><ellipse cx="96" cy="216" rx="24" ry="5" fill="#6e1216" opacity=".35"/><path d="M74 186q22-9 44 0v8q-22 8-44 0z" fill="#8e1b1f"/><ellipse cx="96" cy="186" rx="22" ry="5.5" fill="#a7272c"/><path d="M76 192q2 12 4 22M116 192q-2 12-4 22M88 195v19M104 195v19" stroke="#5e0f13" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M74 188q22 8 44 0" stroke="#d9a05a" stroke-width="1" fill="none"/></g>
+        <g class="rise" style="--dl:.4s"><ellipse cx="304" cy="216" rx="24" ry="5" fill="#6e1216" opacity=".35"/><path d="M282 186q22-9 44 0v8q-22 8-44 0z" fill="#8e1b1f"/><ellipse cx="304" cy="186" rx="22" ry="5.5" fill="#a7272c"/><path d="M284 192q2 12 4 22M324 192q-2 12-4 22M296 195v19M312 195v19" stroke="#5e0f13" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M282 188q22 8 44 0" stroke="#d9a05a" stroke-width="1" fill="none"/></g>
+        <g class="walkL"><use href="#bride" x="128" y="48" width="70" height="188" data-act="walk" data-look="r"/></g>
+        <g class="walkR"><use href="#groom" x="196" y="44" width="72" height="194" data-act="walk" data-look="l"/></g>
       </svg>
     </div>
     <div class="band"></div>
@@ -564,27 +587,28 @@ h1.script{font-size:clamp(56px,16vw,74px)}
         <g class="palm" style="animation-delay:-2s"><path d="M392 150Q396 112 384 82" stroke="#8a6a52" stroke-width="4" fill="none"/>
           <path d="M384 82Q402 74 410 86M384 82Q396 66 408 66M384 82Q378 64 364 64M384 82Q366 74 360 88M384 82Q382 70 386 58" stroke="#7a8f5a" stroke-width="4" fill="none" stroke-linecap="round"/></g>
 
-        <!-- cầu vòm -->
+        <!-- cầu -->
         <g class="rise" style="--dl:.3s">
-          <path d="M128 182Q200 122 272 168L272 176Q200 134 128 190Z" fill="#efe2d4"/>
-          <path d="M150 178Q200 142 250 168" stroke="#c9ad96" stroke-width="1.5" fill="none"/>
-          <path d="M140 172v-8M160 160v-8M180 151v-8M200 147v-8M220 148v-8M240 153v-8M260 161v-8" stroke="#c9ad96" stroke-width="2"/>
-          <path d="M138 164Q200 130 262 153" stroke="#c9ad96" stroke-width="2" fill="none"/>
+          <path d="M120.0 181.0 L120.0 181.0 L130.0 177.6 L140.0 174.5 L150.0 171.7 L160.0 169.2 L170.0 167.1 L180.0 165.2 L190.0 163.7 L200.0 162.5 L210.0 161.6 L220.0 161.0 L230.0 160.7 L240.0 160.8 L250.0 161.1 L260.0 161.8 L270.0 162.7 L280.0 164.0 L280 172 Q240 170 228 180 Q200 160 172 186 Q160 177 120 189Z" fill="#efe2d4"/>
+          <path d="M228 180Q200 160 172 186" stroke="#c9ad96" stroke-width="1.5" fill="none"/>
+          <path d="M120.0 182.5 L130.0 179.1 L140.0 176.0 L150.0 173.2 L160.0 170.8 L170.0 168.6 L180.0 166.8 L190.0 165.2 L200.0 164.0 L210.0 163.1 L220.0 162.5 L230.0 162.2 L240.0 162.2 L250.0 162.6 L260.0 163.2 L270.0 164.2 L280.0 165.5" stroke="#d9c3b3" stroke-width="2" fill="none"/>
         </g>
         </g>
 
         <!-- đoàn rước kiệu -->
-        <g class="proc"><g transform="scale(1.3)">
-          <g transform="translate(-30 0)"><g class="pbody" style="animation-delay:-0.35s">
+        <path id="procPath" d="M18 177L120 181 L130.0 177.6 L140.0 174.5 L150.0 171.7 L160.0 169.2 L170.0 167.1 L180.0 165.2 L190.0 163.7 L200.0 162.5 L210.0 161.6 L220.0 161.0 L230.0 160.7 L240.0 160.8 L250.0 161.1 L260.0 161.8 L270.0 162.7 L280.0 164.0 L298 151" fill="none"/>
+        <g id="proc" opacity="0">
+          <g id="pBack"><g transform="scale(1.3)"><g class="pbody" style="animation-delay:-0.35s">
               <g class="lg1" style="animation-delay:-0.35s"><path d="M-1.6 -12h3v11h-3z" fill="#e9dccb"/><path d="M-2 -1.6h5.5v1.6h-5.5z" fill="#2b1a18"/></g>
               <g class="lg2" style="animation-delay:-0.35s"><path d="M-1.4 -12h3v11h-3z" fill="#f4ece1"/><path d="M-1.8 -1.6h5.5v1.6h-5.5z" fill="#2b1a18"/></g>
               <path d="M-4.5 -26Q0 -28 4.5 -26L5.5 -11H-5.5Z" fill="#f4ece1"/><path d="M-5 -17h10.5v2.2H-5z" fill="#c8283a"/>
               <path d="M2 -24l5 2.5" stroke="var(--skin)" stroke-width="2" stroke-linecap="round"/>
               <circle cx="0.5" cy="-30" r="3.4" fill="var(--skin)"/><circle cx="2.4" cy="-30.4" r=".5" fill="#2b1a18"/>
               <path d="M-7.5 -31.5L0.5 -38.5L8.5 -31.5Z" fill="#d9b77a"/><path d="M-7.5 -31.5H8.5" stroke="#b98a4e" stroke-width=".7"/>
-            </g></g>
-          <g class="kbob">
-            <path d="M-40 -24.5H40" stroke="#6e3b1e" stroke-width="2.2" stroke-linecap="round"/>
+            </g></g></g>
+          <line id="pole" stroke="#6e3b1e" stroke-width="2.8" stroke-linecap="round"/>
+          <g id="kieu"><g class="kbob"><g transform="scale(1.3) translate(0 24.5)">
+            
             <path d="M-11 -24.5v-3M11 -24.5v-3" stroke="#d9a05a" stroke-width="1.4"/>
             <rect x="-12" y="-46" width="24" height="19" fill="#8e1b1f" stroke="#d9a05a" stroke-width=".9"/>
             <rect x="-7" y="-43" width="14" height="13" fill="#f6c36b" opacity=".9"/><path d="M-7 -43h14M0 -43v13" stroke="#c99a52" stroke-width=".6"/>
@@ -593,18 +617,20 @@ h1.script{font-size:clamp(56px,16vw,74px)}
             <path d="M-17 -46q-4-1-5-5M17 -46q4-1 5-5" stroke="#6e1216" stroke-width="1.6" fill="none" stroke-linecap="round"/>
             <circle cx="0" cy="-58.5" r="2" fill="#d9a05a"/>
             <path d="M-12 -27.5l-1 6M12 -27.5l1 6" stroke="#c8283a" stroke-width="1.2"/>
-          </g>
-          <g transform="translate(30 0)"><g class="pbody" style="animation-delay:0s">
+          </g></g></g>
+          <g id="pFront"><g transform="scale(1.3)"><g class="pbody" style="animation-delay:0s">
               <g class="lg1" style="animation-delay:0s"><path d="M-1.6 -12h3v11h-3z" fill="#e9dccb"/><path d="M-2 -1.6h5.5v1.6h-5.5z" fill="#2b1a18"/></g>
               <g class="lg2" style="animation-delay:0s"><path d="M-1.4 -12h3v11h-3z" fill="#f4ece1"/><path d="M-1.8 -1.6h5.5v1.6h-5.5z" fill="#2b1a18"/></g>
               <path d="M-4.5 -26Q0 -28 4.5 -26L5.5 -11H-5.5Z" fill="#f4ece1"/><path d="M-5 -17h10.5v2.2H-5z" fill="#c8283a"/>
               <path d="M2 -24l5 2.5" stroke="var(--skin)" stroke-width="2" stroke-linecap="round"/>
               <circle cx="0.5" cy="-30" r="3.4" fill="var(--skin)"/><circle cx="2.4" cy="-30.4" r=".5" fill="#2b1a18"/>
               <path d="M-7.5 -31.5L0.5 -38.5L8.5 -31.5Z" fill="#d9b77a"/><path d="M-7.5 -31.5H8.5" stroke="#b98a4e" stroke-width=".7"/>
-            </g></g>
-          </g>
-          <animateMotion dur="11s" repeatCount="indefinite" path="M20 177L128 181Q200 119 272 167L300 150" rotate="0"/>
-          <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.06;.92;1" dur="11s" repeatCount="indefinite"/>
+            </g></g></g>
+        </g>
+              <!-- lan can phía trước, che chân đoàn rước -->
+        <g class="rise" style="--dl:.3s">
+          <path d="M130.0 177.6v-9M150.0 171.7v-9M170.0 167.1v-9M190.0 163.7v-9M210.0 161.6v-9M230.0 160.7v-9M250.0 161.1v-9M270.0 162.7v-7" stroke="#d9c3b3" stroke-width="2"/>
+          <path d="M130.0 168.6 L130.0 168.6 L140.0 165.5 L150.0 162.7 L160.0 160.2 L170.0 158.1 L180.0 156.2 L190.0 154.7 L200.0 153.5 L210.0 152.6 L220.0 152.0 L230.0 151.7 L240.0 151.8 L250.0 152.1 L260.0 152.8 L270.0 153.7" stroke="#d9c3b3" stroke-width="2" fill="none"/>
         </g>
       </svg>
     </div>
@@ -1077,6 +1103,36 @@ try {
 
 
 
+
+/* ===== đoàn rước kiệu đi theo dốc cầu ===== */
+(function(){
+  const path = document.getElementById('procPath'), g = document.getElementById('proc');
+  if (!path || !g || matchMedia('(prefers-reduced-motion: reduce)').matches) { if (g) g.setAttribute('opacity', 0); return; }
+  const back = document.getElementById('pBack'), front = document.getElementById('pFront'), kieu = document.getElementById('kieu'), pole = document.getElementById('pole');
+  const L = path.getTotalLength(), GAP = 26, SH = 24 * 1.3, DUR = 11000, page = g.closest('.pg');
+  let t0 = performance.now();
+  function at(d){ return path.getPointAtLength(Math.max(0, Math.min(L, d))); }
+  function frame(now){
+    if (page && page.classList.contains('in')){
+      const k = ((now - t0) % DUR) / DUR;
+      const c = -GAP + k * (L + 2 * GAP);
+      const pB = at(c - GAP), pF = at(c + GAP);
+      back.setAttribute('transform', `translate(${pB.x} ${pB.y})`);
+      front.setAttribute('transform', `translate(${pF.x} ${pF.y})`);
+      const x1 = pB.x, y1 = pB.y - SH, x2 = pF.x, y2 = pF.y - SH;
+      pole.setAttribute('x1', x1 - 8); pole.setAttribute('x2', x2 + 8);
+      const ang = Math.atan2(y2 - y1, x2 - x1);
+      pole.setAttribute('y1', y1 - 8 * Math.sin(ang)); pole.setAttribute('y2', y2 + 8 * Math.sin(ang));
+      pole.setAttribute('x1', x1 - 8 * Math.cos(ang)); pole.setAttribute('x2', x2 + 8 * Math.cos(ang));
+      kieu.setAttribute('transform', `translate(${(x1 + x2) / 2} ${(y1 + y2) / 2}) rotate(${(ang * 180 / Math.PI) * .6})`);
+      const fade = Math.min(1, k / .05, (1 - k) / .05);
+      g.setAttribute('opacity', fade.toFixed(3));
+    } else t0 = now;
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
 /* ===== BẢN ĐỒ =====
    Dán link Google Maps (bấm Chia sẻ trên Google Maps → Sao chép đường liên kết) vào từng dòng.
    Để trống thì nút sẽ tự tìm theo địa chỉ ghi trên thiệp. */
@@ -1299,7 +1355,7 @@ function openDoor(){
   play();
   setTimeout(() => fw.confetti(), 450);
   setTimeout(() => pages[cur].classList.add('in'), 500);
-  setTimeout(() => door.classList.add('gone'), 1500);
+  setTimeout(() => door.classList.add('gone'), 1700);
 }
 door.dataset.ok = '1';
 setTimeout(() => fw.show(8, 380, true), 300);
