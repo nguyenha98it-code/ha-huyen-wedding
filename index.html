@@ -18,7 +18,7 @@ body{font:17px/1.5 "Cormorant Garamond",Georgia,"Times New Roman",serif;color:va
 button,input,textarea{font:inherit;color:inherit}
 
 /* giấy */
-#book{position:fixed;inset:0;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;
+#book{position:fixed;inset:0;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;
   background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .25 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .pg{position:relative;height:100%;min-height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;
   padding:calc(env(safe-area-inset-top,0px) + 34px) max(6vw,22px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 74px) max(6vw,22px,env(safe-area-inset-left,0px));
@@ -109,7 +109,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .cover .foot h2{color:#fbeee6;font-style:italic;margin-top:6px}
 
 /* ===== ảnh ===== */
-.photo{width:min(84vw,380px,50vh);aspect-ratio:3/4;background:var(--cream);padding:10px;box-shadow:0 10px 24px var(--shadow);transform:rotate(-1.5deg)}
+.photo{width:min(84vw,380px,calc((100vh - 330px) * .75));width:min(84vw,380px,calc((100dvh - 330px) * .75));aspect-ratio:3/4;background:var(--cream);padding:10px;box-shadow:0 10px 24px var(--shadow);transform:rotate(-1.5deg)}
 .photo div{width:100%;height:100%;display:grid;place-items:center;color:#f7e6dc;font-style:italic;font-size:18px;
   background:radial-gradient(circle at 30% 30%,#c0484e,transparent 55%),radial-gradient(circle at 75% 75%,#d9a77a,transparent 60%),linear-gradient(160deg,#7c1b20,#3c1012)}
 .names-it{font-style:italic;color:var(--red);font-size:clamp(30px,9vw,40px);font-weight:300;margin-top:18px;line-height:1.1}
@@ -281,7 +281,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 @keyframes steam{0%{opacity:0;transform:translateY(4px)}40%{opacity:.8}100%{opacity:0;transform:translateY(-8px)}}
 
 /* ===== album ===== */
-.albpg{--aw:min(76vw,320px,36vh)}
+.albpg{--aw:min(76vw,320px,calc((100vh - 370px) / 1.5));--aw:min(76vw,320px,calc((100dvh - 370px) / 1.5))}
 .albpg .wrap{margin-block:auto}
 .albpg h2{margin-bottom:2px}
 .albmain{cursor:pointer;position:relative;width:var(--aw);aspect-ratio:4/5;margin-top:16px;perspective:2200px;background:#5e3620;padding:8px;box-shadow:0 12px 26px var(--shadow)}
@@ -546,7 +546,7 @@ h1.script{font-size:clamp(50px,14vw,64px)}
 
   <!-- 2 Ảnh -->
   <section class="pg" data-n="Ảnh cưới">
-    <div class="wrap" style="margin-top:auto;margin-bottom:auto">
+    <div class="wrap" style="margin:auto 0">
       <div class="small rv" style="--i:0;margin-bottom:14px">NGÀY CHUNG ĐÔI</div>
       <!-- ẢNH CƯỚI: thay <div> bên dưới bằng <img src="..." style="width:100%;height:100%;object-fit:cover"> -->
       <div class="photo"><div>Ảnh cưới của hai bạn</div></div>
