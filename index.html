@@ -962,6 +962,35 @@ h1.script{font-size:clamp(50px,14vw,64px)}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
+/* ===== BẢN NHÀ TRAI / NHÀ GÁI =====
+   index.html  : BEN = 'trai'
+   nha-gai.html: BEN = 'gai'  (tên cô dâu đứng trước, mở sẵn tab nhà gái) */
+const BEN = 'trai';
+(function(){
+  if (BEN !== 'gai') return;
+  document.title = 'Thiệp hồng Huyền Hà';
+  const swapText = (a, b) => { const t = a.innerHTML; a.innerHTML = b.innerHTML; b.innerHTML = t; };
+  const nm = document.querySelectorAll('.cover h1.names .write');
+  if (nm.length === 3) swapText(nm[0], nm[2]);
+  const seal = document.querySelector('#door .seal span');
+  if (seal) seal.innerHTML = 'Ngọc Huyền<br><small style="font-size:.6em;color:#e8c27a">&amp;</small><br>Trịnh Hà';
+  const ph = document.querySelectorAll('[data-n="Ảnh cưới"] .names-it .split');
+  if (ph.length === 2) swapText(ph[0], ph[1]);
+  const fr = document.querySelectorAll('.famrow');
+  if (fr.length === 2) swapText(fr[0], fr[1]);
+  document.querySelectorAll('[data-tabs]').forEach(tl => {
+    const bt = tl.querySelectorAll('button'), pw = document.querySelector('[data-panels="' + tl.dataset.tabs + '"]');
+    if (bt.length !== 2 || !pw || pw.children.length !== 2) return;
+    tl.insertBefore(bt[1], bt[0]); bt[1].dataset.t = '0'; bt[0].dataset.t = '1';
+    bt[1].setAttribute('aria-selected', 'true'); bt[0].setAttribute('aria-selected', 'false');
+    const p0 = pw.children[0], p1 = pw.children[1];
+    pw.insertBefore(p1, p0); p1.hidden = false; p0.hidden = true;
+  });
+  const ev = document.querySelectorAll('.envs .envcol');
+  if (ev.length === 2) ev[0].parentNode.insertBefore(ev[1], ev[0]);
+})();
+</script>
+<script>
 /* dựng cô dâu chú rể thành nhiều bộ phận để cử động được */
 (function(){
   const NS = 'http://www.w3.org/2000/svg';
@@ -1241,7 +1270,7 @@ document.getElementById('rsvpForm')?.addEventListener('submit', async e => {
   btn.disabled = true; note.textContent = 'Đang gửi…';
   try {
     await fetch(RSVP_URL, { method: 'POST', mode: 'no-cors',
-      body: new URLSearchParams({ ten: n, thamDu: yes ? 'Sẽ tham dự' : 'Xin phép vắng', loiNhan: msg }) });
+      body: new URLSearchParams({ ten: n, thamDu: yes ? 'Sẽ tham dự' : 'Xin phép vắng', loiNhan: msg, ben: BEN === 'gai' ? 'Nhà gái' : 'Nhà trai' }) });
     note.textContent = thanks;
     e.target.reset(); document.getElementById('attYes').checked = true;
   } catch(err){
@@ -1355,6 +1384,19 @@ document.querySelectorAll('.maplink').forEach(a => {
    Đưa ảnh vào thư mục album/ trong repo rồi sửa danh sách dưới đây.
    Bốn ảnh đầu hiện ở hàng ảnh nhỏ, nút "Xem thêm ảnh" mở toàn bộ. */
 const ALBUM = ['album/1.jpg','album/2.jpg','album/3.jpg','album/4.jpg','album/5.jpg','album/6.jpg','album/7.jpg','album/8.jpg'];
+/* thiếu file .jpg thì tự thử .jpeg, .png, .JPG, .PNG */
+function altSrc(src){ const b = src.replace(/\.[a-z]+$/i, ''); return ['.jpeg','.png','.JPG','.PNG','.webp'].map(e => b + e).filter(x => x !== src); }
+/* ===== ẢNH CƯỚI (trang "Ngày chung đôi") =====
+   Đặt file anh-cuoi.jpg (hoặc .png) cùng chỗ với index.html là tự hiện */
+const ANH_CUOI = 'anh-cuoi.jpg';
+(function(){
+  const box = document.querySelector('[data-n="Ảnh cưới"] .photo > div'); if (!box) return;
+  const im = new Image(), alts = altSrc(ANH_CUOI); let k = 0;
+  im.alt = 'Ảnh cưới'; im.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block';
+  im.onload = () => { box.textContent = ''; box.style.background = 'none'; box.appendChild(im); };
+  im.onerror = () => { if (k < alts.length) im.src = alts[k++]; };
+  im.src = ANH_CUOI;
+})();
 (function(){
   const main = document.getElementById('albMain'), thumbs = document.getElementById('albThumbs');
   if (!main || !thumbs) return;
@@ -1364,7 +1406,8 @@ const ALBUM = ['album/1.jpg','album/2.jpg','album/3.jpg','album/4.jpg','album/5.
     if (!src) return ph;
     const im = new Image(); im.src = src; im.alt = 'Ảnh cưới ' + (i+1); im.loading = 'lazy';
     if (cls) im.className = cls;
-    im.onerror = () => { const d = document.createElement('div'); d.innerHTML = ph; im.replaceWith(d.firstChild); };
+    const alts = altSrc(src); let k = 0;
+    im.onerror = () => { if (k < alts.length) { im.src = alts[k++]; return; } const d = document.createElement('div'); d.innerHTML = ph; im.replaceWith(d.firstChild); };
     return im;
   };
   const put = (box, node) => typeof node === 'string' ? box.insertAdjacentHTML('beforeend', node) : box.appendChild(node);
