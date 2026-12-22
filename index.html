@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Thiệp hồng Hà Huyền</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Dancing+Script:wght@500;600;700&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;
   --paper:#f2e8de;--paper2:#ead9cb;--red:#8e1b1f;--red2:#6e1216;--ink:#3b2624;--soft:#8a6a62;--gold:#b98a4e;--line:#d9c3b3;
@@ -109,7 +109,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .cover .foot h2{color:#fbeee6;font-style:italic;margin-top:6px}
 
 /* ===== ảnh ===== */
-.photo{width:min(74vw,320px,40vh);aspect-ratio:3/4;background:var(--cream);padding:10px;box-shadow:0 10px 24px var(--shadow);transform:rotate(-1.5deg)}
+.photo{width:min(84vw,380px,50vh);aspect-ratio:3/4;background:var(--cream);padding:10px;box-shadow:0 10px 24px var(--shadow);transform:rotate(-1.5deg)}
 .photo div{width:100%;height:100%;display:grid;place-items:center;color:#f7e6dc;font-style:italic;font-size:18px;
   background:radial-gradient(circle at 30% 30%,#c0484e,transparent 55%),radial-gradient(circle at 75% 75%,#d9a77a,transparent 60%),linear-gradient(160deg,#7c1b20,#3c1012)}
 .names-it{font-style:italic;color:var(--red);font-size:clamp(30px,9vw,40px);font-weight:300;margin-top:18px;line-height:1.1}
@@ -127,10 +127,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .panel{animation:fade .5s ease}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .when{display:flex;align-items:center;gap:14px;justify-content:center}
-.when .big{font-size:clamp(84px,24vw,104px);font-weight:300;color:var(--red);line-height:.9}
-.when .meta{text-align:left;border-left:1px solid var(--red);padding-left:14px;font-size:15px;letter-spacing:.08em;color:var(--red);line-height:1.5}
-.when .meta b{display:block;font-size:24px;letter-spacing:0;font-weight:400}
-.addr{margin-top:14px;font-size:17px}
+.when .big{font-family:"Playfair Display",Georgia,serif;font-variant-numeric:lining-nums;font-size:clamp(80px,22vw,100px);font-weight:400;color:var(--red);line-height:.95}
+.when .meta{text-align:left;border-left:1.5px solid var(--red);padding-left:14px;font-size:17px;font-weight:600;letter-spacing:.08em;color:var(--red);line-height:1.5}
+.when .meta b{display:block;font-family:"Playfair Display",Georgia,serif;font-variant-numeric:lining-nums;font-size:30px;letter-spacing:0;font-weight:600}
+.addr{margin-top:14px;font-size:21px;font-weight:700;color:var(--ink)}
+.panel .sub{font-size:20px}
+.panel a.go{font-size:18px}
 
 /* ===== lịch trình ===== */
 .sched{width:100%;margin-top:4px;text-align:left}
@@ -158,18 +160,21 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 
 /* ===== phong bì ===== */
 .envs{display:flex;gap:18px;justify-content:center;margin-top:8px;perspective:800px}
-.env{position:relative;width:min(38vw,150px);aspect-ratio:3/4;border:0;background:none;cursor:pointer;padding:0}
+.env{position:relative;width:min(38vw,150px);aspect-ratio:3/4;border:0;background:none;cursor:pointer;padding:0;perspective:600px;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.4,0,.2,1)}
+.env.open{transform:translateY(10px)}
 .env .bk{position:absolute;inset:0;z-index:0;background:var(--c);box-shadow:0 8px 16px var(--shadow)}
-.env .card{line-height:1.25;text-align:center;position:absolute;left:8%;right:8%;top:8%;height:84%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;z-index:1;transition:transform .8s cubic-bezier(.3,1.3,.5,1) .35s;font-size:13px;color:#555;padding:6px}
+.env .card{transition:transform 1s cubic-bezier(.22,1,.36,1) .5s,box-shadow 1s ease .5s!important;line-height:1.25;text-align:center;position:absolute;left:8%;right:8%;top:8%;height:84%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;z-index:1;transition:transform .8s cubic-bezier(.3,1.3,.5,1) .35s;font-size:13px;color:#555;padding:6px}
 .env .card .q{width:88%;aspect-ratio:1}
 .env .card .q img,.env .card .q canvas{width:100%!important;height:auto!important}
 .env .card b{color:var(--red);font-size:15px}
 .env .fr{position:absolute;inset:0;background:var(--c);clip-path:polygon(0 30%,50% 52%,100% 30%,100% 100%,0 100%);z-index:2;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
-.env .fl{position:absolute;left:0;right:0;top:0;height:52%;background:var(--c2);clip-path:polygon(0 0,100% 0,100% 58%,50% 100%,0 58%);z-index:3;transform-origin:50% 0;transition:transform .7s ease,z-index 0s .35s}
-.env .hy{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:4;font:600 30px/1 serif;color:var(--h);transition:opacity .3s}
+.env .fl{position:absolute;left:0;right:0;top:0;height:52%;background:var(--c2);clip-path:polygon(0 0,100% 0,100% 58%,50% 100%,0 58%);z-index:3;transform-origin:50% 0;backface-visibility:visible;transition:transform .65s cubic-bezier(.45,0,.2,1),z-index 0s .32s,filter .65s;filter:brightness(1)}
+.env.open .fl{filter:brightness(.82)}
+.env .hy{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:4;font:600 30px/1 serif;color:var(--h);transition:opacity .25s,transform .35s}
+.env.open .hy{transform:translate(-50%,-50%) scale(.6)}
 .env.open .fl{transform:rotateX(180deg);z-index:0}
 .env.open .hy{opacity:0}
-.env.open .card{transform:translateY(-62%)}
+.env.open .card{transform:translateY(-64%) scale(1.04);box-shadow:0 10px 22px rgba(90,25,20,.28)}
 .env-hint{font-style:italic;color:var(--soft);font-size:15px;margin-top:14px}
 
 /* ===== cảm ơn ===== */
@@ -213,9 +218,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 
 /* bụi vàng bay lên */
 .dust{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
-.dust i{position:absolute;bottom:-12px;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,#fff6d8 0,#e3b45a 55%,transparent 72%);opacity:0}
+.dust i{position:absolute;bottom:-12px;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,#fffbe8 0,#f4c862 50%,transparent 72%);box-shadow:0 0 calc(var(--s) * 1.4) rgba(244,200,98,.75);opacity:0}
 .in .dust i{animation:dust var(--d) linear var(--w) infinite}
-@keyframes dust{0%{transform:translate(0,0);opacity:0}15%{opacity:.85}100%{transform:translate(var(--x),-75vh);opacity:0}}
+@keyframes dust{0%{transform:translate(0,0);opacity:0}12%{opacity:1}50%{opacity:.7}70%{opacity:1}100%{transform:translate(var(--x),-85vh);opacity:0}}
 /* cánh hoa rơi ở bìa */
 .petals{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
 .petals b{position:absolute;top:-24px;width:var(--s);height:calc(var(--s) * 1.35);border-radius:70% 0 70% 0;background:linear-gradient(135deg,#f7c6cf,#e8577a);opacity:0}
@@ -240,7 +245,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .in .photo{animation:photoIn 1.3s cubic-bezier(.2,.8,.2,1) .15s both}
 @keyframes photoIn{from{opacity:0;transform:rotate(-14deg) translateY(50px) scale(.88)}to{opacity:1;transform:rotate(-1.5deg)}}
 /* phong bì rung gợi ý */
-.in .env:not(.open){animation:wig 2.8s ease-in-out 2s infinite}
+.in .env:not(.open){animation:wig 3.2s ease-in-out 2s infinite}
 @keyframes wig{0%,78%,100%{transform:none}82%{transform:rotate(-4deg)}86%{transform:rotate(4deg)}90%{transform:rotate(-2deg)}94%{transform:rotate(1deg)}}
 
 /* ===== trang hai bên gia đình ===== */
@@ -248,10 +253,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 @media (max-height:760px){.fampg h2{font-size:34px}.famrow{margin-top:8px}}
 .famrow{width:100%;text-align:left;margin-top:16px}.famrow.r{text-align:right;margin-top:0}
 .famrow .small{display:block;margin-bottom:4px}
-.famrow p{font-size:clamp(17px,2.6vh,21px);line-height:1.35}.famrow i{color:var(--soft);font-size:16px}
-.famrow b{font-weight:500}
-.famart{width:calc(100% + 12vw);max-width:560px;margin:auto -6vw;position:relative;z-index:1;pointer-events:none}
-.famart svg{width:100%;height:auto;max-height:38vh;display:block;overflow:visible}
+.famrow p{font-size:clamp(19px,3vh,25px);line-height:1.35}.famrow i{color:var(--soft);font-size:16px}
+.famrow b{font-weight:700}
+.famart{width:calc(100% + 12vw);max-width:680px;margin:auto -6vw;position:relative;z-index:1;pointer-events:none}
+.famart svg{width:100%;height:auto;max-height:50vh;display:block;overflow:visible}
 .famart .cut{filter:drop-shadow(0 3px 3px var(--shadow))}
 .palm{transform-box:fill-box;transform-origin:50% 100%;animation:palm 4.2s ease-in-out infinite}
 @keyframes palm{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(3deg)}}
@@ -261,6 +266,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 @keyframes birds{from{transform:translate(-40px,60px)}to{transform:translate(440px,10px)}}
 .bird{transform-box:fill-box;transform-origin:50% 100%;animation:flap .5s ease-in-out infinite alternate}
 @keyframes flap{to{transform:scaleY(-.6)}}
+.ripple path{animation:ripple 3s ease-in-out infinite}
+@keyframes ripple{0%,100%{opacity:.25;transform:translateX(0)}50%{opacity:.8;transform:translateX(6px)}}
 .flow{animation:flow 2.4s linear infinite}.flow.f2{animation-duration:3.4s}
 @keyframes flow{to{stroke-dashoffset:-48}}
 #proc .lg1,#proc .lg2{transform-box:fill-box;transform-origin:50% 0;animation:stepA .7s linear infinite}
@@ -328,6 +335,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 @keyframes moonGlow{0%,100%{box-shadow:0 0 30px 10px rgba(248,214,140,.45)}50%{box-shadow:0 0 44px 16px rgba(248,214,140,.6)}}
 .art svg{max-height:56vh}
 .artR{justify-content:flex-end}
+[data-n="Kính mời"] .art svg{max-height:64vh}
+[data-n="Kính mời"] .art{max-width:640px}
 .carpet{clip-path:inset(-20px 100% -20px 0)}
 .in .carpet{animation:unroll 1.6s cubic-bezier(.5,0,.2,1) .1s forwards}
 @keyframes unroll{to{clip-path:inset(-20px 0 -20px 0)}}
@@ -338,7 +347,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .names .amp{font-size:.6em;color:var(--gold);margin:0;font-weight:500}
 h1.script{font-size:clamp(50px,14vw,64px)}
 .cover .foot h2.script{font-size:clamp(40px,11vw,50px)}
-#door .seal span.script{font-size:28px}
+#door .seal span.script{font-size:clamp(38px,11vw,56px);line-height:1.1;white-space:normal;max-width:88vw}
+#door .seal{gap:22px}
+#door .seal b{width:132px;height:132px;font-size:66px}
+#door .seal em{font-size:20px}
 .names-it{font-family:"Dancing Script","Cormorant Garamond",cursive;font-style:normal}
 .write{display:inline-block;clip-path:inset(-20% 100% -20% 0);padding:0 .12em}
 .in .write{animation:write 1.6s cubic-bezier(.5,.1,.3,1) var(--wd,0s) forwards}
@@ -493,7 +505,7 @@ h1.script{font-size:clamp(50px,14vw,64px)}
 <div id="door" role="button" tabindex="0" aria-label="Mở thiệp">
   <div class="pages"></div>
   <div class="book">
-  <div class="seal"><span class="script">Trịnh Hà &amp; Ngọc Huyền</span><b>囍</b><em>Chạm để mở thiệp</em></div>
+  <div class="seal"><span class="script">Trịnh Hà<br><small style="font-size:.6em;color:#e8c27a">&amp;</small><br>Ngọc Huyền</span><b>囍</b><em>Chạm để mở thiệp</em></div>
   </div>
 </div>
 
@@ -508,7 +520,7 @@ h1.script{font-size:clamp(50px,14vw,64px)}
     </div>
     <div class="art">
       <svg viewBox="0 0 400 250" class="cut">
-        <g class="drop"><use href="#houseFull" x="4" y="105.9" width="146" height="124.1"/></g>
+        <g class="drop"><use href="#houseFull" x="-14" y="85.5" width="170" height="144.5"/></g>
         <g class="rise" style="--dl:.2s"><path d="M0 230H400V242H0Z" fill="#efe2d4"/><path d="M0 230H400" stroke="#d9c3b3" stroke-width="1.5"/></g>
         <g transform="translate(76 0)">
         <g class="rise" style="--dl:.4s"><ellipse cx="96" cy="216" rx="24" ry="5" fill="#6e1216" opacity=".35"/><path d="M74 186q22-9 44 0v8q-22 8-44 0z" fill="#8e1b1f"/><ellipse cx="96" cy="186" rx="22" ry="5.5" fill="#a7272c"/><path d="M76 192q2 12 4 22M116 192q-2 12-4 22M88 195v19M104 195v19" stroke="#5e0f13" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M74 188q22 8 44 0" stroke="#d9a05a" stroke-width="1" fill="none"/></g>
@@ -538,7 +550,7 @@ h1.script{font-size:clamp(50px,14vw,64px)}
       <div class="small rv" style="--i:0;margin-bottom:14px">NGÀY CHUNG ĐÔI</div>
       <!-- ẢNH CƯỚI: thay <div> bên dưới bằng <img src="..." style="width:100%;height:100%;object-fit:cover"> -->
       <div class="photo"><div>Ảnh cưới của hai bạn</div></div>
-      <div class="names-it"><span class="split" style="--sd:600ms">Trịnh Hà</span><br><span class="split" style="--sd:1000ms">Ngọc Huyền</span></div>
+      <div class="names-it" style="white-space:nowrap;font-size:clamp(26px,8vw,36px);margin-top:14px"><span class="split" style="--sd:600ms">Trịnh Hà</span> &amp; <span class="split" style="--sd:1000ms">Ngọc Huyền</span></div>
     </div>
   </section>
 
@@ -551,7 +563,7 @@ h1.script{font-size:clamp(50px,14vw,64px)}
     </div>
     <div class="moon" aria-hidden="true"></div>
     <div class="art artR">
-      <svg viewBox="40 20 400 282" preserveAspectRatio="xMaxYMax meet" class="cut">
+      <svg viewBox="128 64 322 240" preserveAspectRatio="xMaxYMax meet" class="cut">
         <defs>
           <linearGradient id="glowin" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffd98a"/><stop offset="1" stop-color="#f0a43a"/></linearGradient>
         </defs>
@@ -578,7 +590,7 @@ h1.script{font-size:clamp(50px,14vw,64px)}
       <div class="famrow rv" style="--i:2"><span class="small">NHÀ TRAI</span><p>Ông: <b>Nguyễn Ngọc Sơn</b><br>Bà: <b>Trịnh Thị Ninh</b></p></div>
     </div>
     <div class="famart" aria-hidden="true">
-      <svg viewBox="0 0 400 230">
+      <svg viewBox="16 44 368 184">
         <!-- mây, chim -->
         <g class="cloud"><ellipse cx="80" cy="34" rx="26" ry="7" fill="#fff" opacity=".7"/><ellipse cx="96" cy="29" rx="15" ry="7" fill="#fff" opacity=".7"/></g>
         <g class="cloud c2"><ellipse cx="310" cy="22" rx="30" ry="7" fill="#fff" opacity=".65"/><ellipse cx="292" cy="17" rx="14" ry="6" fill="#fff" opacity=".65"/></g>
@@ -606,8 +618,8 @@ h1.script{font-size:clamp(50px,14vw,64px)}
         <!-- sông lụa đỏ -->
         <g class="rise" style="--dl:.1s">
           <path d="M0 178Q90 150 190 170T400 136V176Q300 186 200 196T0 222Z" fill="#8e1b1f"/>
-          <path d="M0 200Q100 176 200 186T400 156" class="flow" stroke="#c8484e" stroke-width="2" fill="none" stroke-dasharray="10 14"/>
-          <path d="M0 212Q110 190 210 196T400 168" class="flow f2" stroke="#b03036" stroke-width="1.5" fill="none" stroke-dasharray="6 16"/>
+          <g class="ripple" fill="none" stroke="#c8484e" stroke-width="1.4" stroke-linecap="round"><path d="M30 200q6-4 12 0t12 0"/><path d="M110 192q6-4 12 0t12 0" style="animation-delay:-1s"/><path d="M228 186q6-4 12 0t12 0" style="animation-delay:-2s"/><path d="M330 166q6-4 12 0t12 0" style="animation-delay:-.5s"/><path d="M64 212q5-3 10 0t10 0" style="animation-delay:-1.6s"/><path d="M290 180q5-3 10 0t10 0" style="animation-delay:-2.4s"/></g>
+          
         </g>
 
         <!-- nhà trai -->
@@ -796,7 +808,7 @@ h1.script{font-size:clamp(50px,14vw,64px)}
           <path d="M-400 146 L193 146 L209 130 L440 130" stroke="#f6d9a6" stroke-width=".9" stroke-dasharray="3 6" fill="none" opacity=".75"/>
           <path d="M196 154L212 138V150L198 166Z" fill="#4a0c0e"/>
         </g>
-        <g class="rise" style="--dl:.2s"><use href="#houseFull" x="226" y="-12" width="174" height="147.9"/></g>
+        <g class="rise" style="--dl:.2s"><use href="#houseFull" x="238" y="-26" width="190" height="161.5"/></g>
         <g class="fromL" style="--dl:.6s"><use href="#bride" x="118" y="7" width="50" height="142" data-act="walk" data-look="r" data-pose="holdF"/><use href="#groom" x="156" y="3.6" width="52" height="146" data-act="walk" data-look="r" data-pose="holdB"/></g>
         <g class="petalsvg" aria-hidden="true"><ellipse cx="30" cy="147" rx="2.4" ry="1.4" fill="#f7c6cf" transform="rotate(20 30 147)"/><ellipse cx="64" cy="146" rx="2.4" ry="1.4" fill="#e8577a" transform="rotate(-30 64 146)"/><ellipse cx="98" cy="148" rx="2.4" ry="1.4" fill="#f7c6cf" transform="rotate(50 98 148)"/><ellipse cx="226" cy="131" rx="2.4" ry="1.4" fill="#e8577a" transform="rotate(-10 226 131)"/><ellipse cx="258" cy="130" rx="2.4" ry="1.4" fill="#f7c6cf" transform="rotate(30 258 130)"/><ellipse cx="18" cy="145" rx="2.4" ry="1.4" fill="#e8577a" transform="rotate(70 18 145)"/></g>
       </svg>
@@ -883,7 +895,7 @@ h1.script{font-size:clamp(50px,14vw,64px)}
     <div class="art">
       <svg viewBox="10 4 390 172" class="cut">
         <g class="rise"><path d="M-400 160H440V168H-400Z" fill="#8e1b1f"/><path d="M-400 168H440V172H-400Z" fill="#5e0f13"/><path d="M-400 161.4H440" stroke="#e3b45a" stroke-width=".8"/></g>
-        <g class="rise" style="--dl:.2s"><use href="#houseFull" x="232" y="22" width="168" height="142.8"/></g>
+        <g class="rise" style="--dl:.2s"><use href="#houseFull" x="246" y="20" width="172" height="146.2"/></g>
         <g class="fromL" style="--dl:.5s"><use href="#guestM" x="-6" y="18" width="50" height="146" data-act="walk" data-look="r"/></g>
         <g class="fromL" style="--dl:.7s"><use href="#guestF" x="38" y="22" width="48" height="142" data-act="walk" data-look="r" data-pose="holdF"/></g>
         <g class="fromR" style="--dl:.6s"><use href="#groom" x="128" y="16" width="52" height="148" data-act="walk" data-look="l" data-pose="holdF"/></g>
@@ -922,7 +934,7 @@ h1.script{font-size:clamp(50px,14vw,64px)}
     <div class="art" style="flex-direction:column;align-items:center">
       <svg viewBox="40 -10 340 216" class="cut">
         <path class="rise" d="M20 196h360" stroke="#c9ad96" stroke-width="3"/>
-        <g class="drop" style="--dl:.1s"><use href="#houseFull" x="186" y="44" width="186" height="158.1"/></g>
+        <g class="drop" style="--dl:.1s"><use href="#houseFull" x="200" y="44" width="186" height="158.1"/></g>
         <g class="rise" style="--dl:.4s;--bd:1.6s"><use href="#brideF" x="84" y="22" width="64" height="180" data-act="bow"/><use href="#groomF" x="107.3" y="20" width="64" height="182" data-act="bow"/>
           <circle cx="127.3" cy="111" r="2.6" fill="var(--skin)"/></g>
         
@@ -1107,10 +1119,11 @@ h1.script{font-size:clamp(50px,14vw,64px)}
   document.querySelectorAll('.pg').forEach(pg => {
     const d = document.createElement('div'); d.className = 'dust'; d.setAttribute('aria-hidden','true');
     let h = '';
-    for (let i=0;i<10;i++) h += `<i style="left:${rnd(4,96)}%;--s:${rnd(3,7)}px;--d:${rnd(6,11)}s;--w:${rnd(0,6)}s;--x:${rnd(-40,40)}px"></i>`;
+    const many = pg.dataset.n === 'Ảnh cưới';
+    for (let i=0;i<(many ? 30 : 10);i++) h += `<i style="left:${rnd(2,98)}%;--s:${rnd(many?4:3, many?9:7)}px;--d:${rnd(many?5:6, many?9:11)}s;--w:${rnd(0, many?5:6)}s;--x:${rnd(-50,50)}px"></i>`;
     d.innerHTML = h; pg.prepend(d);
   });
-  [document.querySelector('.cover'), document.querySelector('.thanks')].forEach((cover, ci) => { if (!cover) return;
+  [document.querySelector('.cover'), document.querySelector('.thanks'), document.querySelector('[data-n="Quà mừng"]')].forEach((cover, ci) => { if (!cover) return;
     const pe = document.createElement('div'); pe.className = 'petals'; pe.setAttribute('aria-hidden','true');
     let h = '';
     const n = ci ? 22 : 12;
