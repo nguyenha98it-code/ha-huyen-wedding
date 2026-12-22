@@ -175,6 +175,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .env.open .fl{transform:rotateX(180deg);z-index:0}
 .env.open .hy{opacity:0}
 .env.open .card{transform:translateY(-64%) scale(1.04);box-shadow:0 10px 22px rgba(90,25,20,.28)}
+.envcol{display:flex;flex-direction:column;align-items:center}
+.envlab{margin-top:14px;font-size:22px;font-weight:600;color:var(--red);letter-spacing:.04em}
 .env-hint{font-style:italic;color:var(--soft);font-size:15px;margin-top:14px}
 
 /* ===== cảm ơn ===== */
@@ -520,7 +522,7 @@ h1.script{font-size:clamp(50px,14vw,64px)}
     </div>
     <div class="art">
       <svg viewBox="0 0 400 250" class="cut">
-        <g class="drop"><use href="#houseFull" x="-14" y="85.5" width="170" height="144.5"/></g>
+        <g class="drop"><use href="#houseFull" x="-32" y="68.5" width="190" height="161.5"/></g>
         <g class="rise" style="--dl:.2s"><path d="M0 230H400V242H0Z" fill="#efe2d4"/><path d="M0 230H400" stroke="#d9c3b3" stroke-width="1.5"/></g>
         <g transform="translate(76 0)">
         <g class="rise" style="--dl:.4s"><ellipse cx="96" cy="216" rx="24" ry="5" fill="#6e1216" opacity=".35"/><path d="M74 186q22-9 44 0v8q-22 8-44 0z" fill="#8e1b1f"/><ellipse cx="96" cy="186" rx="22" ry="5.5" fill="#a7272c"/><path d="M76 192q2 12 4 22M116 192q-2 12-4 22M88 195v19M104 195v19" stroke="#5e0f13" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M74 188q22 8 44 0" stroke="#d9a05a" stroke-width="1" fill="none"/></g>
@@ -895,7 +897,7 @@ h1.script{font-size:clamp(50px,14vw,64px)}
     <div class="art">
       <svg viewBox="10 4 390 172" class="cut">
         <g class="rise"><path d="M-400 160H440V168H-400Z" fill="#8e1b1f"/><path d="M-400 168H440V172H-400Z" fill="#5e0f13"/><path d="M-400 161.4H440" stroke="#e3b45a" stroke-width=".8"/></g>
-        <g class="rise" style="--dl:.2s"><use href="#houseFull" x="246" y="20" width="172" height="146.2"/></g>
+        <g class="rise" style="--dl:.2s"><use href="#houseFull" x="214" y="-174" width="400" height="340"/></g>
         <g class="fromL" style="--dl:.5s"><use href="#guestM" x="-6" y="18" width="50" height="146" data-act="walk" data-look="r"/></g>
         <g class="fromL" style="--dl:.7s"><use href="#guestF" x="38" y="22" width="48" height="142" data-act="walk" data-look="r" data-pose="holdF"/></g>
         <g class="fromR" style="--dl:.6s"><use href="#groom" x="128" y="16" width="52" height="148" data-act="walk" data-look="l" data-pose="holdF"/></g>
@@ -910,18 +912,17 @@ h1.script{font-size:clamp(50px,14vw,64px)}
       <h2><span class="split">Quà mừng cưới</span></h2>
       <p class="sub rv" style="--i:2;margin-bottom:120px">Chạm vào phong bì để mở</p>
       <div class="envs rv" style="--i:3">
-        <button class="env" style="--c:#8e1b1f;--c2:#a7272c;--h:#f6d9a6" aria-label="Mở phong bì nhà trai">
+        <div class="envcol"><button class="env" style="--c:#8e1b1f;--c2:#a7272c;--h:#f6d9a6" aria-label="Mở phong bì nhà trai">
           <span class="bk"></span>
           <span class="card"><span class="q" id="qrGroom"></span><b>Trịnh Hà</b>VPBank<br>8323041998</span>
           <span class="fr"></span><span class="fl"></span><span class="hy">囍</span>
-        </button>
-        <button class="env" style="--c:#f2e6d8;--c2:#e9d9c6;--h:#8e1b1f" aria-label="Mở phong bì nhà gái">
+        </button><p class="envlab">Nhà trai</p></div>
+        <div class="envcol"><button class="env" style="--c:#f2e6d8;--c2:#e9d9c6;--h:#8e1b1f" aria-label="Mở phong bì nhà gái">
           <span class="bk"></span>
           <span class="card"><span class="q" id="qrBride"></span><b>Ngọc Huyền</b>BIDV<br>4323188198</span>
           <span class="fr"></span><span class="fl"></span><span class="hy">囍</span>
-        </button>
+        </button><p class="envlab">Nhà gái</p></div>
       </div>
-      <p class="env-hint rv" style="--i:4">Nhà trai &nbsp;·&nbsp; Nhà gái</p>
     </div>
   </section>
 
