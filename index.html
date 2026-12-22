@@ -1214,7 +1214,7 @@ document.getElementById('wishForm')?.addEventListener('submit', e => {
 /* ===== XÁC NHẬN THAM DỰ =====
    Dán link Web App của Google Apps Script vào đây (xem hướng dẫn kèm theo).
    Để trống thì form chỉ hiện lời cảm ơn, không lưu lại. */
-const RSVP_URL = '';
+const RSVP_URL = 'https://script.google.com/macros/s/AKfycbyeDbP02n_65OoU5hqY-Hr_4Yd0kVpRwDrwT86xhkgRnMVF710e3KkqQ2gNHRb2T3-Rhg/exec';
 document.getElementById('rsvpForm')?.addEventListener('submit', async e => {
   e.preventDefault();
   const note = document.getElementById('rNote'), btn = e.target.querySelector('button[type=submit]');
