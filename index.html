@@ -29,7 +29,7 @@ h1{font-size:clamp(44px,13vw,60px)}
 h2{font-size:clamp(34px,10vw,46px)}
 .sub{font-style:italic;color:var(--soft);font-size:18px;margin-top:6px}
 .small{font-size:15px;letter-spacing:.18em;color:var(--red);font-weight:500}
-.art{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 56px);z-index:1;display:flex;justify-content:center;pointer-events:none}
+.art{position:absolute;left:0;right:0;margin:0 auto;max-width:560px;bottom:calc(env(safe-area-inset-bottom,0px) + 56px);z-index:1;display:flex;justify-content:center;pointer-events:none}
 .art svg{width:min(100%,520px);height:auto;overflow:visible}
 .cut{filter:drop-shadow(0 3px 3px var(--shadow))}
 a.go{position:relative;z-index:3;color:var(--red);font-style:italic;text-decoration:underline;text-underline-offset:4px;margin-top:8px;display:inline-block;min-height:32px;pointer-events:auto}
@@ -109,7 +109,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .cover .foot h2{color:#fbeee6;font-style:italic;margin-top:6px}
 
 /* ===== ảnh ===== */
-.photo{width:min(78vw,330px);aspect-ratio:3/4;background:var(--cream);padding:10px;box-shadow:0 10px 24px var(--shadow);transform:rotate(-1.5deg)}
+.photo{width:min(74vw,320px,40vh);aspect-ratio:3/4;background:var(--cream);padding:10px;box-shadow:0 10px 24px var(--shadow);transform:rotate(-1.5deg)}
 .photo div{width:100%;height:100%;display:grid;place-items:center;color:#f7e6dc;font-style:italic;font-size:18px;
   background:radial-gradient(circle at 30% 30%,#c0484e,transparent 55%),radial-gradient(circle at 75% 75%,#d9a77a,transparent 60%),linear-gradient(160deg,#7c1b20,#3c1012)}
 .names-it{font-style:italic;color:var(--red);font-size:clamp(30px,9vw,40px);font-weight:300;margin-top:18px;line-height:1.1}
@@ -160,7 +160,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .envs{display:flex;gap:18px;justify-content:center;margin-top:8px;perspective:800px}
 .env{position:relative;width:min(38vw,150px);aspect-ratio:3/4;border:0;background:none;cursor:pointer;padding:0}
 .env .bk{position:absolute;inset:0;z-index:0;background:var(--c);box-shadow:0 8px 16px var(--shadow)}
-.env .card{position:absolute;left:8%;right:8%;top:8%;height:84%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;z-index:1;transition:transform .8s cubic-bezier(.3,1.3,.5,1) .35s;font-size:13px;color:#555;padding:6px}
+.env .card{line-height:1.25;text-align:center;position:absolute;left:8%;right:8%;top:8%;height:84%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;z-index:1;transition:transform .8s cubic-bezier(.3,1.3,.5,1) .35s;font-size:13px;color:#555;padding:6px}
 .env .card .q{width:88%;aspect-ratio:1}
 .env .card .q img,.env .card .q canvas{width:100%!important;height:auto!important}
 .env .card b{color:var(--red);font-size:15px}
@@ -182,23 +182,23 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 
 /* ===== nhân vật sống động ===== */
 .fig{overflow:visible}
-.fig .f-all{transform-origin:30px 162px;animation:breathe 3.8s ease-in-out infinite}
+.fig .f-all{transform-origin:30px 158px;animation:breathe 3.8s ease-in-out infinite}
 @keyframes breathe{0%,100%{transform:none}50%{transform:scale(1.008,1.014)}}
 .fig{--lk:3deg}
-.fig .ta{transform-origin:30px 62px;animation:ta 3s ease-in-out infinite}.fig .ta.b{animation-delay:-1.3s}
+.fig .ta{transform-origin:30px 70px;animation:ta 3s ease-in-out infinite}.fig .ta.b{animation-delay:-1.3s}
 @keyframes ta{0%,100%{transform:none}50%{transform:skewX(-6deg)}}
-.fig .head{transform-origin:31px 23px;animation:tilt 5.5s ease-in-out infinite}
+.fig .head{transform-origin:31px 34px;animation:tilt 5.5s ease-in-out infinite}
 @keyframes tilt{0%,100%{transform:rotate(calc(var(--lk,0deg) - 2deg))}50%{transform:rotate(calc(var(--lk,0deg) + 2deg))}}
-.fig .eyes{transform-origin:34.6px 14.6px;animation:blink 4.6s infinite}
+.fig .eyes{transform-origin:34.8px 24.2px;animation:blink 4.6s infinite}
 .fig.bride .eyes{animation-delay:1.3s}
 @keyframes blink{0%,92%,100%{transform:none}95%{transform:scaleY(.1)}}
-.fig .veil{transform-origin:27px 8px;animation:veil 3.2s ease-in-out infinite}
+.fig .veil{transform-origin:24px 20px;animation:veil 3.2s ease-in-out infinite}
 @keyframes veil{0%,100%{transform:none}50%{transform:skewX(5deg) rotate(1.5deg)}}
-.fig .arm.l{transform-origin:25px 30px}.fig .arm.r{transform-origin:35px 30px}
+.fig .arm.l{transform-origin:26.5px 42px}.fig .arm.r{transform-origin:34.8px 42px}
 .fig .arm{animation:armIdle 3.8s ease-in-out infinite}
 @keyframes armIdle{0%,100%{transform:none}50%{transform:rotate(2.5deg)}}
-.fig .leg.l{transform-origin:28.5px 64px}.fig .leg.r{transform-origin:31.5px 64px}
-.fig .upper{transform-origin:30px 62px}
+.fig .leg.l{transform-origin:29px 70px}.fig .leg.r{transform-origin:32px 70px}
+.fig .upper{transform-origin:30px 70px}
 .fig.hold .arm,.in .fig.hold.act-walk .arm{animation:none!important}
 /* bước đi */
 .in .fig.act-walk .leg.l,.in .fig.act-walk .arm.r{animation:stepA .84s ease-in-out var(--dl,.2s) 2 both}
@@ -209,7 +209,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 @keyframes bobw{0%,50%,100%{transform:none}25%,75%{transform:translateY(-3px)}}
 /* cúi chào */
 .in .fig.act-bow .upper{animation:bow2 4.6s ease-in-out var(--bd,1.6s) infinite}
-@keyframes bow2{0%,12%{transform:none}32%,58%{transform:rotate(9deg)}78%,100%{transform:none}}
+@keyframes bow2{0%,12%{transform:none}32%,58%{transform:rotate(14deg)}78%,100%{transform:none}}
 
 /* bụi vàng bay lên */
 .dust{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
@@ -220,6 +220,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .petals{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
 .petals b{position:absolute;top:-24px;width:var(--s);height:calc(var(--s) * 1.35);border-radius:70% 0 70% 0;background:linear-gradient(135deg,#f7c6cf,#e8577a);opacity:0}
 .in .petals b{animation:pfall var(--d) linear var(--w) infinite}
+.petals b.dao{border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;background:radial-gradient(circle at 50% 80%,#fff 0 12%,#fbd3dc 30%,#f39bb0 100%)}
+.petals b.rose{border-radius:60% 10% 60% 10%;background:linear-gradient(135deg,#e8577a,#a8203a)}
+.thanks .petals{z-index:3}
 @keyframes pfall{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:.9}100%{transform:translate(var(--x),105vh) rotate(540deg);opacity:.7}}
 /* tim bay từ bàn tiệc */
 .hearts{position:absolute;left:50%;bottom:62%;width:0;height:0}
@@ -268,8 +271,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 @keyframes steam{0%{opacity:0;transform:translateY(4px)}40%{opacity:.8}100%{opacity:0;transform:translateY(-8px)}}
 
 /* ===== album ===== */
+.albpg{--aw:min(76vw,320px,36vh)}
 .albpg .wrap{margin-block:auto}
-.albmain{cursor:pointer;position:relative;width:min(78vw,330px,50vh * .82);aspect-ratio:4/5;margin-top:16px;perspective:900px;background:#5e3620;padding:8px;box-shadow:0 12px 26px var(--shadow)}
+.albpg h2{margin-bottom:2px}
+.albmain{cursor:pointer;position:relative;width:var(--aw);aspect-ratio:4/5;margin-top:16px;perspective:2200px;background:#5e3620;padding:8px;box-shadow:0 12px 26px var(--shadow)}
 .albimg{position:absolute;inset:8px;overflow:hidden;background:#3c1012}
 .albimg img,.albimg .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease,transform 6s ease}
 .albimg .on{opacity:1;transform:scale(1.06)}
@@ -285,11 +290,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .in .adoor.r{animation:adr 1.8s cubic-bezier(.6,0,.2,1) .7s both}
 @keyframes adl{to{transform:rotateY(-78deg)}}
 @keyframes adr{to{transform:rotateY(78deg)}}
-.thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:min(78vw,330px);margin-top:14px}
+.thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:var(--aw);margin-top:12px}
 .th{position:relative;aspect-ratio:1;border:0;padding:0;cursor:pointer;background:#ead9cb;box-shadow:0 3px 8px var(--shadow);outline:2px solid transparent;outline-offset:2px;overflow:hidden;transition:outline-color .3s,transform .3s}
 .th img,.th .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;font-size:13px}
 .th.sel{outline-color:var(--red);transform:translateY(-2px)}
-.albmore{width:auto;padding:0 26px;margin-top:16px}
+.albmore{width:auto;padding:0 26px;margin-top:14px}
 #lb{position:fixed;inset:0;z-index:80;background:rgba(20,8,8,.94);display:flex;align-items:center}
 #lb[hidden]{display:none}
 .lb-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;width:100%;height:100%;scrollbar-width:none}
@@ -312,13 +317,18 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 @keyframes bowF{0%,12%{transform:none}32%,58%{transform:scaleY(.86)}78%,100%{transform:none}}
 @keyframes nodF{0%,12%{transform:none}32%,58%{transform:translateY(3px) scaleY(.88)}78%,100%{transform:none}}
 
-.moon{position:absolute;left:max(4vw,14px);top:calc(env(safe-area-inset-top,0px) + 16px);width:48px;height:48px;border-radius:50%;z-index:1;
+.moon{position:absolute;left:max(4vw,14px,calc(50% - 280px));top:calc(env(safe-area-inset-top,0px) + 16px);width:48px;height:48px;border-radius:50%;z-index:1;
   background:radial-gradient(circle at 38% 36%,#fff8e6 0,#f8e3b0 55%,#efc879 100%);box-shadow:0 0 30px 10px rgba(248,214,140,.45);opacity:0}
 .moon::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 62% 60%,rgba(214,170,98,.35) 0 6%,transparent 7%),radial-gradient(circle at 36% 66%,rgba(214,170,98,.3) 0 4%,transparent 5%),radial-gradient(circle at 58% 30%,rgba(214,170,98,.25) 0 3%,transparent 4%)}
 .in .moon{animation:moonIn 1.6s ease .3s forwards,moonGlow 4s ease-in-out 2s infinite}
 @keyframes moonIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes moonGlow{0%,100%{box-shadow:0 0 30px 10px rgba(248,214,140,.45)}50%{box-shadow:0 0 44px 16px rgba(248,214,140,.6)}}
 .art svg{max-height:56vh}
+.artR{justify-content:flex-end}
+.carpet{clip-path:inset(-20px 100% -20px 0)}
+.in .carpet{animation:unroll 1.6s cubic-bezier(.5,0,.2,1) .1s forwards}
+@keyframes unroll{to{clip-path:inset(-20px 0 -20px 0)}}
+@media (prefers-reduced-motion:reduce){.carpet{clip-path:none}}.artR svg{width:min(100%,620px)}
 
 .script,.names{font-family:"Dancing Script","Cormorant Garamond",cursive!important;font-style:normal!important;font-weight:600;letter-spacing:.005em}
 .names{font-size:clamp(48px,14vw,66px)!important;line-height:1.05!important;display:flex;flex-direction:column;align-items:center}
@@ -341,7 +351,11 @@ h1.script{font-size:clamp(50px,14vw,64px)}
 .in .walkL .fig.act-walk .leg.r,.in .walkL .fig.act-walk .arm.l,.in .walkR .fig.act-walk .leg.r,.in .walkR .fig.act-walk .arm.l{animation:stepB .84s ease-in-out .5s 4 both}
 .in .walkL .fig.act-walk .f-walk,.in .walkR .fig.act-walk .f-walk{animation:bobw .42s ease-in-out .5s 8 both}
 
-@media (max-height:720px){.art svg{max-height:46vh}.cover .art svg{max-height:34vh}.names{font-size:clamp(42px,8.5vh,76px)!important}h1.script{font-size:clamp(44px,9vh,74px)}}
+.walking .fig .leg.l,.walking .fig:not(.hold) .arm.r{animation:stepA .84s ease-in-out infinite!important}
+.walking .fig .leg.r,.walking .fig:not(.hold) .arm.l{animation:stepB .84s ease-in-out infinite!important}
+.walking .fig .f-walk{animation:bobw .42s ease-in-out infinite!important}
+
+@media (max-height:720px){.art svg{max-height:46vh}[data-n="Thời gian & địa điểm"] .art svg,[data-n="Xác nhận tham dự"] .art svg{max-height:30vh}[data-n="Xác nhận tham dự"] .frame{padding:12px 16px}[data-n="Xác nhận tham dự"] .frame label{margin:6px 0 2px}[data-n="Xác nhận tham dự"] h2{font-size:34px}[data-n="Xác nhận tham dự"] .frame{margin-top:8px}[data-n="Xác nhận tham dự"] .frame input[type=text]{padding:7px 10px}[data-n="Xác nhận tham dự"] .radios label{min-height:36px}[data-n="Xác nhận tham dự"] .btn{min-height:40px;margin-top:10px}[data-n="Xác nhận tham dự"] .note{min-height:0;margin-top:4px}[data-n="Xác nhận tham dự"] .art svg{max-height:26vh}.cover .art svg{max-height:34vh}.names{font-size:clamp(42px,8.5vh,76px)!important}h1.script{font-size:clamp(44px,9vh,74px)}}
 @media (max-height:700px){.art svg{width:min(88%,420px)}.pg{padding-top:calc(env(safe-area-inset-top,0px) + 24px)}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -357,6 +371,9 @@ h1.script{font-size:clamp(50px,14vw,64px)}
 <defs>
 <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a7272c"/><stop offset="1" stop-color="#6e1216"/></linearGradient>
 <linearGradient id="dao" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fbf5ec"/><stop offset="1" stop-color="#e6d6c3"/></linearGradient>
+<linearGradient id="groomW" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fffdf8"/><stop offset="1" stop-color="#ded2bf"/></linearGradient>
+<linearGradient id="navy" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#46638a"/><stop offset="1" stop-color="#243a5c"/></linearGradient>
+<linearGradient id="pinkAo" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ec9fae"/><stop offset="1" stop-color="#c4687c"/></linearGradient>
 <linearGradient id="aored" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a3242a"/><stop offset="1" stop-color="#7a1519"/></linearGradient>
 <symbol id="groom" viewBox="0 0 60 170">
   <path d="M22 116h7v42h-7zM31 116h7v42h-7z" fill="#f4ece1"/>
@@ -404,6 +421,33 @@ h1.script{font-size:clamp(50px,14vw,64px)}
   <rect x="20" y="78" width="20" height="6" rx="1" fill="#b98a4e"/>
   <path d="M26 84v28M30 84v32M34 84v28" stroke="#a7272c" stroke-width="2"/>
 </symbol>
+<pattern id="tilePat" width="9" height="7" patternUnits="userSpaceOnUse"><rect width="9" height="7" fill="#9a2228"/><path d="M0 7a4.5 4.5 0 0 1 9 0" fill="#b8323a" stroke="#6e1216" stroke-width=".7"/><path d="M-4.5 3.5a4.5 4.5 0 0 1 9 0M4.5 3.5a4.5 4.5 0 0 1 9 0" fill="#ad2b31" stroke="#6e1216" stroke-width=".7"/></pattern>
+<pattern id="latPat" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#6e4126"/><path d="M1 1h6v6h-6zM3 3h2v2h-2z" fill="none" stroke="#c99a52" stroke-width=".7"/></pattern>
+<symbol id="houseEdge" viewBox="0 0 140 220" overflow="visible">
+  <!-- tường + thềm -->
+  <rect x="34" y="86" width="120" height="118" fill="#efe2d4"/>
+  <rect x="34" y="86" width="10" height="118" fill="#e3d0bd"/>
+  <rect x="58" y="110" width="40" height="46" fill="#5e3620"/><rect x="61" y="113" width="34" height="40" fill="url(#latPat)"/>
+  <path d="M58 110h40v46h-40z" fill="none" stroke="#8e1b1f" stroke-width="2"/>
+  <rect x="110" y="104" width="44" height="100" fill="#8e1b1f"/><rect x="115" y="110" width="40" height="94" fill="#a7272c"/>
+  <path d="M115 140h40M115 172h40" stroke="#7a1519" stroke-width="1.6"/><circle cx="120" cy="158" r="2" fill="#d9a05a"/>
+  <rect x="26" y="204" width="130" height="8" fill="#d9c3b3"/><rect x="26" y="212" width="130" height="4" fill="#c9ad96"/>
+  <!-- cột -->
+  <rect x="44" y="90" width="6" height="114" fill="#8e1b1f"/>
+  <!-- đấu củng dưới mái -->
+  <path d="M40 90h22l-3 7h-16z" fill="#6e1216"/><path d="M45 97h12v8h-12z" fill="#8e1b1f"/>
+  <!-- mái ngói -->
+  <path d="M4 80Q50 92 160 84V8Q96 10 56 44Q30 64 4 80Z" fill="url(#tilePat)"/>
+  <path d="M4 80Q50 92 160 84V8Q96 10 56 44Q30 64 4 80Z" fill="url(#tileShade)"/>
+  <path d="M56 44Q96 10 160 8V0Q92 2 50 38Z" fill="#5e0f13"/>
+  <path d="M4 80Q50 92 160 84V92Q52 100 2 86Z" fill="#efe2d4"/>
+  <g fill="#f4ece1" stroke="#c9ad96" stroke-width=".7"><circle cx="8.0" cy="87.2" r="2.8"/><circle cx="14.0" cy="87.0" r="2.8"/><circle cx="20.0" cy="87.0" r="2.8"/><circle cx="26.0" cy="86.9" r="2.8"/><circle cx="32.0" cy="86.9" r="2.8"/><circle cx="38.0" cy="86.9" r="2.8"/><circle cx="44.0" cy="86.9" r="2.8"/><circle cx="50.0" cy="87.0" r="2.8"/><circle cx="56.0" cy="87.0" r="2.8"/><circle cx="62.0" cy="87.2" r="2.8"/><circle cx="68.0" cy="87.3" r="2.8"/><circle cx="74.0" cy="87.5" r="2.8"/><circle cx="80.0" cy="87.7" r="2.8"/><circle cx="86.0" cy="87.9" r="2.8"/><circle cx="92.0" cy="88.2" r="2.8"/><circle cx="98.0" cy="88.5" r="2.8"/><circle cx="104.0" cy="88.8" r="2.8"/><circle cx="110.0" cy="89.1" r="2.8"/><circle cx="116.0" cy="89.5" r="2.8"/><circle cx="122.0" cy="89.9" r="2.8"/><circle cx="128.0" cy="90.3" r="2.8"/><circle cx="134.0" cy="90.8" r="2.8"/><circle cx="140.0" cy="91.3" r="2.8"/><circle cx="146.0" cy="91.8" r="2.8"/><circle cx="152.0" cy="92.3" r="2.8"/><circle cx="158.0" cy="92.9" r="2.8"/></g>
+  <path d="M4 80q-10-2-14-18q8 7 16 9" fill="#8e1b1f"/>
+  <path d="M-10 62q-3-6 2-10" stroke="#8e1b1f" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  <path d="M50 38q-6-2-8-10" stroke="#5e0f13" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+</symbol>
+<linearGradient id="trapShine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".3" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="tileShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3c0a0c" stop-opacity=".35"/><stop offset=".6" stop-color="#3c0a0c" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/></linearGradient>
 <symbol id="steps" viewBox="0 0 400 60">
   <path d="M0 58H120V40H190V22H260V4H400" stroke="#8e1b1f" stroke-width="7" fill="none"/>
 </symbol>
@@ -428,13 +472,17 @@ h1.script{font-size:clamp(50px,14vw,64px)}
     </div>
     <div class="art">
       <svg viewBox="0 0 400 250" class="cut">
-        <g class="drop"><use href="#roof" x="-10" y="10" width="230" height="94"/></g>
-        <g class="rise" style="--dl:.3s"><rect x="18" y="104" width="44" height="80" fill="#efe2d4"/><path d="M24 112h32v64h-32z" fill="none" stroke="#c9ad96" stroke-width="2"/><path d="M24 128h32M24 144h32M24 160h32M40 112v64" stroke="#c9ad96" stroke-width="1.5"/></g>
+        <g class="drop"><g transform="translate(125 0) scale(-1 1)"><use href="#houseEdge" x="0" y="48" width="125" height="196.4"/></g></g>
         <g class="rise" style="--dl:.2s"><path d="M0 230H400V242H0Z" fill="#efe2d4"/><path d="M0 230H400" stroke="#d9c3b3" stroke-width="1.5"/></g>
         <g class="rise" style="--dl:.4s"><ellipse cx="96" cy="216" rx="24" ry="5" fill="#6e1216" opacity=".35"/><path d="M74 186q22-9 44 0v8q-22 8-44 0z" fill="#8e1b1f"/><ellipse cx="96" cy="186" rx="22" ry="5.5" fill="#a7272c"/><path d="M76 192q2 12 4 22M116 192q-2 12-4 22M88 195v19M104 195v19" stroke="#5e0f13" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M74 188q22 8 44 0" stroke="#d9a05a" stroke-width="1" fill="none"/></g>
         <g class="rise" style="--dl:.4s"><ellipse cx="304" cy="216" rx="24" ry="5" fill="#6e1216" opacity=".35"/><path d="M282 186q22-9 44 0v8q-22 8-44 0z" fill="#8e1b1f"/><ellipse cx="304" cy="186" rx="22" ry="5.5" fill="#a7272c"/><path d="M284 192q2 12 4 22M324 192q-2 12-4 22M296 195v19M312 195v19" stroke="#5e0f13" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M282 188q22 8 44 0" stroke="#d9a05a" stroke-width="1" fill="none"/></g>
-        <g class="walkL"><use href="#bride" x="128" y="48" width="70" height="188" data-act="walk" data-look="r"/></g>
-        <g class="walkR"><use href="#groom" x="196" y="44" width="72" height="194" data-act="walk" data-look="l"/></g>
+        <g class="rise" style="--dl:.55s"><g transform="translate(96 181)"><path d="M-17 0h34l-2 3h-30z" fill="#6e1216"/><rect x="-15" y="-16" width="30" height="16" rx="1.5" fill="#a7272c"/><rect x="-15" y="-16" width="30" height="16" rx="1.5" fill="url(#trapShine)"/><path d="M-15 -4h30M-15 -12h30" stroke="#d9a05a" stroke-width="1"/><rect x="-17.5" y="-24" width="35" height="8" rx="2" fill="#8e1b1f"/><path d="M-17.5 -18h35" stroke="#d9a05a" stroke-width="1.2"/><path d="M-12 -24q12-8 24 0" fill="#7a1519"/><circle cx="0" cy="-30" r="2.4" fill="#d9a05a"/><path d="M-2 -28h4v3h-4z" fill="#b98a4e"/><text x="0" y="-5.4" text-anchor="middle" font-size="8.5" fill="#f6d9a6" font-family="serif">囍</text><path d="M-20 -22q4 10 2 22M20 -22q-4 10-2 22" stroke="#c8283a" stroke-width="2" fill="none" opacity=".85"/></g></g>
+        <g class="rise" style="--dl:.55s"><g transform="translate(304 181)"><path d="M-17 0h34l-2 3h-30z" fill="#6e1216"/><rect x="-15" y="-16" width="30" height="16" rx="1.5" fill="#a7272c"/><rect x="-15" y="-16" width="30" height="16" rx="1.5" fill="url(#trapShine)"/><path d="M-15 -4h30M-15 -12h30" stroke="#d9a05a" stroke-width="1"/><rect x="-17.5" y="-24" width="35" height="8" rx="2" fill="#8e1b1f"/><path d="M-17.5 -18h35" stroke="#d9a05a" stroke-width="1.2"/><path d="M-12 -24q12-8 24 0" fill="#7a1519"/><circle cx="0" cy="-30" r="2.4" fill="#d9a05a"/><path d="M-2 -28h4v3h-4z" fill="#b98a4e"/><text x="0" y="-5.4" text-anchor="middle" font-size="8.5" fill="#f6d9a6" font-family="serif">囍</text><path d="M-20 -22q4 10 2 22M20 -22q-4 10-2 22" stroke="#c8283a" stroke-width="2" fill="none" opacity=".85"/></g></g>
+        <!-- chú rể ra đón cô dâu, quay lại dắt cô dâu về -->
+        <g id="cvB1"><use href="#bride" x="128" y="48" width="70" height="188" data-look="r"/></g>
+        <g id="cvB2" opacity="0"><use href="#bride" x="128" y="48" width="70" height="188" data-look="r" data-pose="holdF"/></g>
+        <g id="cvG1" opacity="0"><use href="#groom" x="181.2" y="44" width="72" height="194" data-look="r"/></g>
+        <g id="cvG2" opacity="0"><use href="#groom" x="181.2" y="44" width="72" height="194" data-look="r" data-pose="holdB"/></g>
       </svg>
     </div>
     <div class="band"></div>
@@ -460,8 +508,8 @@ h1.script{font-size:clamp(50px,14vw,64px)}
       <p class="sub rv" style="--i:3">Đến chung vui cùng gia đình<br>trong ngày trọng đại này</p>
     </div>
     <div class="moon" aria-hidden="true"></div>
-    <div class="art">
-      <svg viewBox="110 40 290 262" class="cut">
+    <div class="art artR">
+      <svg preserveAspectRatio="xMaxYMax meet" viewBox="110 40 290 262" class="cut">
         <defs>
           <linearGradient id="glowin" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffd98a"/><stop offset="1" stop-color="#f0a43a"/></linearGradient>
           <linearGradient id="roofg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9c2228"/><stop offset="1" stop-color="#7a1519"/></linearGradient>
@@ -637,46 +685,27 @@ h1.script{font-size:clamp(50px,14vw,64px)}
     <div class="wrap"><div class="famrow r rv" style="--i:4"><span class="small">NHÀ GÁI</span><p>Ông:<b> Nguyễn Công Đạt</b><br>Bà: <b>Nguyễn Thị Mẫn</b></p></div></div>
   </section>
 
-  <!-- 5 Thời gian & địa điểm -->
-  <section class="pg" data-n="Thời gian & địa điểm">
-    <div class="wrap">
-      <h2><span class="split">Thời gian &amp; địa điểm</span></h2>
-      <div class="tabs rv" style="--i:2" role="tablist" data-tabs="le">
-        <button role="tab" aria-selected="true" data-t="0">NHÀ TRAI</button><button role="tab" aria-selected="false" data-t="1">NHÀ GÁI</button>
-      </div>
-      <div class="rv" style="--i:3" data-panels="le">
-        <div class="panel">
-          <div class="sub" style="margin:0 0 6px">Lễ thành hôn</div>
-          <div class="when"><span class="big">17</span><div class="meta">CHỦ NHẬT<br>THÁNG 1 · 2027<b>09:00</b></div></div>
-          <p class="addr">………………………………</p>
-          <a class="go maplink" data-map="trai" href="https://www.google.com/maps" target="_blank" rel="noopener">Xem đường đi →</a>
-        </div>
-        <div class="panel" hidden>
-          <div class="sub" style="margin:0 0 6px">Lễ vu quy</div>
-          <div class="when"><span class="big">17</span><div class="meta">CHỦ NHẬT<br>THÁNG 1 · 2027<b>07:30</b></div></div>
-          <p class="addr">………………………………</p>
-          <a class="go maplink" data-map="gai" href="https://www.google.com/maps" target="_blank" rel="noopener">Xem đường đi →</a>
-        </div>
-      </div>
-    </div>
-    <div class="art">
-      <svg viewBox="0 0 400 150" class="cut">
-        <g class="rise"><use href="#steps" x="0" y="96" width="400" height="60"/></g>
-        <g class="fromL" style="--dl:.5s"><use href="#bride" x="120" y="8" width="48" height="136" data-act="walk" data-look="r" data-pose="holdF"/><use href="#groom" x="153.8" y="4.6" width="50" height="140" data-act="walk" data-look="r" data-pose="holdB"/></g>
-        <g class="drop" style="--dl:.2s"><use href="#roof" x="230" y="-6" width="190" height="78" transform="scale(-1 1) translate(-650 0)"/></g>
-      </svg>
-    </div>
-  </section>
-
   <!-- 6 Tiệc -->
   <section class="pg" data-n="Tiệc cưới">
     <div class="wrap">
       <h2><span class="split">Thông tin tiệc cưới</span></h2>
-      <p class="sub rv" style="--i:2">Trân trọng kính mời</p>
-      <div class="when rv" style="--i:3;margin-top:18px"><div class="meta" style="border:0;border-right:1px solid var(--red);padding:0 14px 0 0;text-align:right">CHỦ NHẬT<b>17.01.2027</b></div><span class="big" style="font-size:clamp(70px,20vw,92px)">11:30</span></div>
-      <p class="addr rv" style="--i:4;font-size:21px;color:var(--red)">………………………………</p>
-      <p class="rv" style="--i:4">………………………………</p>
-      <a class="go maplink rv" style="--i:5" data-map="tiec" href="https://www.google.com/maps" target="_blank" rel="noopener">Xem đường đi →</a>
+      <div class="tabs rv" style="--i:2" role="tablist" data-tabs="tiec">
+        <button role="tab" aria-selected="true" data-t="0">NHÀ TRAI</button><button role="tab" aria-selected="false" data-t="1">NHÀ GÁI</button>
+      </div>
+      <div class="rv" style="--i:3" data-panels="tiec">
+        <div class="panel">
+          <div class="sub" style="margin:0 0 6px">Tiệc cưới nhà trai</div>
+          <div class="when"><span class="big">16</span><div class="meta">THỨ BẢY<br>THÁNG 1 · 2027<b>17:00</b></div></div>
+          <p class="addr">64 Vũ Kiệt, Kinh Bắc</p>
+          <a class="go maplink" data-map="tiecTrai" href="https://www.google.com/maps" target="_blank" rel="noopener">Xem đường đi →</a>
+        </div>
+        <div class="panel" hidden>
+          <div class="sub" style="margin:0 0 6px">Tiệc cưới nhà gái</div>
+          <div class="when"><span class="big">16</span><div class="meta">THỨ BẢY<br>THÁNG 1 · 2027<b>17:00</b></div></div>
+          <p class="addr">465 Thiên Đức, Kinh Bắc</p>
+          <a class="go maplink" data-map="tiecGai" href="https://www.google.com/maps" target="_blank" rel="noopener">Xem đường đi →</a>
+        </div>
+      </div>
     </div>
     <div class="art">
       <svg viewBox="60 0 280 140" class="cut">
@@ -718,6 +747,48 @@ h1.script{font-size:clamp(50px,14vw,64px)}
       </svg>
     </div>
   </section>
+
+  <!-- 5 Thời gian & địa điểm -->
+  <section class="pg" data-n="Thời gian & địa điểm">
+    <div class="wrap">
+      <h2><span class="split">Thời gian &amp; địa điểm</span></h2>
+      <div class="tabs rv" style="--i:2" role="tablist" data-tabs="le">
+        <button role="tab" aria-selected="true" data-t="0">NHÀ TRAI</button><button role="tab" aria-selected="false" data-t="1">NHÀ GÁI</button>
+      </div>
+      <div class="rv" style="--i:3" data-panels="le">
+        <div class="panel">
+          <div class="sub" style="margin:0 0 6px">Lễ thành hôn</div>
+          <div class="when"><span class="big">17</span><div class="meta">CHỦ NHẬT<br>THÁNG 1 · 2027<b>14:00</b></div></div>
+          <p class="addr">64 Vũ Kiệt, Kinh Bắc</p>
+          <a class="go maplink" data-map="trai" href="https://www.google.com/maps" target="_blank" rel="noopener">Xem đường đi →</a>
+        </div>
+        <div class="panel" hidden>
+          <div class="sub" style="margin:0 0 6px">Lễ vu quy</div>
+          <div class="when"><span class="big">17</span><div class="meta">CHỦ NHẬT<br>THÁNG 1 · 2027<b>13:00</b></div></div>
+          <p class="addr">465 Thiên Đức, Kinh Bắc</p>
+          <a class="go maplink" data-map="gai" href="https://www.google.com/maps" target="_blank" rel="noopener">Xem đường đi →</a>
+        </div>
+      </div>
+    </div>
+    <div class="art artR">
+      <svg preserveAspectRatio="xMaxYMax meet" viewBox="60 4 340 172" class="cut">
+        <defs><linearGradient id="carpetTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8323a"/><stop offset="1" stop-color="#9a2228"/></linearGradient></defs>
+        <g class="carpet">
+          <path d="M-400 154 L196 154 L212 138 L440 138 L440 150 L214 150 L198 166 L-400 166Z" fill="#5e0f13"/>
+          <path d="M-400 138 L190 138 L206 122 L440 122 L440 138 L212 138 L196 154 L-400 154Z" fill="url(#carpetTop)"/>
+          <path d="M-400 140 L190.8 140 L206.8 124 L440 124" stroke="#e3b45a" stroke-width="1.2" fill="none"/>
+          <path d="M-400 152 L195.2 152 L211.2 136 L440 136" stroke="#e3b45a" stroke-width="1.2" fill="none"/>
+          <path d="M-400 146 L193 146 L209 130 L440 130" stroke="#f6d9a6" stroke-width=".9" stroke-dasharray="3 6" fill="none" opacity=".75"/>
+          <path d="M196 154L212 138V150L198 166Z" fill="#4a0c0e"/>
+        </g>
+        <g class="rise" style="--dl:.2s"><use href="#houseEdge" x="292" y="-42" width="112" height="176"/></g>
+        <g class="fromL" style="--dl:.6s"><use href="#bride" x="118" y="7" width="50" height="142" data-act="walk" data-look="r" data-pose="holdF"/><use href="#groom" x="156" y="3.6" width="52" height="146" data-act="walk" data-look="r" data-pose="holdB"/></g>
+        <g class="petalsvg" aria-hidden="true"><ellipse cx="30" cy="147" rx="2.4" ry="1.4" fill="#f7c6cf" transform="rotate(20 30 147)"/><ellipse cx="64" cy="146" rx="2.4" ry="1.4" fill="#e8577a" transform="rotate(-30 64 146)"/><ellipse cx="98" cy="148" rx="2.4" ry="1.4" fill="#f7c6cf" transform="rotate(50 98 148)"/><ellipse cx="226" cy="131" rx="2.4" ry="1.4" fill="#e8577a" transform="rotate(-10 226 131)"/><ellipse cx="258" cy="130" rx="2.4" ry="1.4" fill="#f7c6cf" transform="rotate(30 258 130)"/><ellipse cx="18" cy="145" rx="2.4" ry="1.4" fill="#e8577a" transform="rotate(70 18 145)"/></g>
+      </svg>
+    </div>
+  </section>
+
+  
 
   <!-- Album ảnh -->
   <section class="pg albpg" data-n="Album ảnh">
@@ -794,11 +865,15 @@ h1.script{font-size:clamp(50px,14vw,64px)}
         <p class="note" id="rNote"></p>
       </form>
     </div>
-    <div class="art">
-      <svg viewBox="0 0 400 120" class="cut">
-        <g class="rise"><use href="#steps" x="0" y="64" width="400" height="56"/></g>
-        <g class="fromL" style="--dl:.4s"><use href="#groom" x="70" y="0" width="38" height="108" data-act="walk" data-look="r"/></g>
-        <g class="fromR" style="--dl:.4s"><use href="#bride" x="292" y="0" width="36" height="104" data-act="walk" data-look="l"/></g>
+    <div class="art artR">
+      <svg preserveAspectRatio="xMaxYMax meet" viewBox="10 4 390 172" class="cut">
+        <g class="rise"><path d="M-400 160H440V168H-400Z" fill="#8e1b1f"/><path d="M-400 168H440V172H-400Z" fill="#5e0f13"/><path d="M-400 161.4H440" stroke="#e3b45a" stroke-width=".8"/></g>
+        <g class="rise" style="--dl:.2s"><use href="#houseEdge" x="300" y="-14" width="108" height="170"/></g>
+        <g transform="translate(312 52)"><path d="M10 -6v8" stroke="#6e1216" stroke-width="1.4"/><g class="swing"><use href="#lantern" width="22" height="44"/></g></g>
+        <g class="fromL" style="--dl:.5s"><use href="#guestM" x="22" y="18" width="50" height="146" data-act="walk" data-look="r"/></g>
+        <g class="fromL" style="--dl:.7s"><use href="#guestF" x="66" y="22" width="48" height="142" data-act="walk" data-look="r" data-pose="holdF"/></g>
+        <g class="fromR" style="--dl:.6s"><use href="#groom" x="176" y="16" width="52" height="148" data-act="walk" data-look="l" data-pose="holdF"/></g>
+        <g class="fromR" style="--dl:.8s"><use href="#bride" x="222" y="20" width="50" height="144" data-act="walk" data-look="l"/></g>
       </svg>
     </div>
   </section>
@@ -811,12 +886,12 @@ h1.script{font-size:clamp(50px,14vw,64px)}
       <div class="envs rv" style="--i:3">
         <button class="env" style="--c:#8e1b1f;--c2:#a7272c;--h:#f6d9a6" aria-label="Mở phong bì nhà trai">
           <span class="bk"></span>
-          <span class="card"><span class="q" id="qrGroom"></span><b>Trịnh Hà</b>VCB 1234567890</span>
+          <span class="card"><span class="q" id="qrGroom"></span><b>Trịnh Hà</b>VPBank<br>8323041998</span>
           <span class="fr"></span><span class="fl"></span><span class="hy">囍</span>
         </button>
         <button class="env" style="--c:#f2e6d8;--c2:#e9d9c6;--h:#8e1b1f" aria-label="Mở phong bì nhà gái">
           <span class="bk"></span>
-          <span class="card"><span class="q" id="qrBride"></span><b>Ngọc Huyền</b>MB 0987654321</span>
+          <span class="card"><span class="q" id="qrBride"></span><b>Ngọc Huyền</b>BIDV<br>4323188198</span>
           <span class="fr"></span><span class="fl"></span><span class="hy">囍</span>
         </button>
       </div>
@@ -862,30 +937,66 @@ h1.script{font-size:clamp(50px,14vw,64px)}
 /* dựng cô dâu chú rể thành nhiều bộ phận để cử động được */
 (function(){
   const NS = 'http://www.w3.org/2000/svg';
-  /* vẽ nhìn nghiêng, quay sang phải; quay trái thì lật gương */
-  const P = {
-    bride: {
-      back: '<g class="veil"><path d="M27 7Q6 26 1 152Q15 140 22 64Q22 30 27 7Z" fill="#fff" opacity=".55"/><path d="M27 7Q12 30 9 120Q18 104 24 40Z" fill="#fff" opacity=".45"/></g>',
-      taB: '<path class="ta b" d="M25 62Q19 104 10 152Q19 156 27 152Q29 108 31 64Z" fill="#e3d2bd"/>',
-      legs: ['<path d="M26.5 64h4v92h-4z" fill="#fff"/><path d="M26 156h6l1 3h-7z" fill="#c99a52"/>',
-             '<path d="M29.5 64h4v92h-4z" fill="#fbf8f2"/><path d="M29 156h6l1 3h-7z" fill="#d9a05a"/>'],
-      taF: '<path class="ta f" d="M33 62Q40 106 46 152Q37 156 30 152Q30 108 28 64Z" fill="url(#dao)"/><g class="ta f"><path d="M34 70Q40 108 44 148" stroke="#e1c48a" stroke-width=".7" fill="none"/><circle cx="37.5" cy="104" r="1.4" fill="#e8577a" opacity=".8"/><circle cx="39.6" cy="101.5" r="1" fill="#d9a05a"/><circle cx="40" cy="124" r="1.4" fill="#e8577a" opacity=".8"/><circle cx="42" cy="121.5" r="1" fill="#d9a05a"/><path d="M36 106q2 4 5 3M38.5 126q2 4 5 3" stroke="#8fae6a" stroke-width=".6" fill="none"/></g>',
-      armB: '<path d="M25.5 30Q22 44 24.5 58" stroke="#e6d6c2" stroke-width="4.2" fill="none" stroke-linecap="round"/><circle cx="24.6" cy="59.5" r="1.9" fill="var(--skin)"/>',
-      torso: '<path d="M24 28Q30 25.5 36 28Q39.5 35 37.5 44Q35 50 34.8 56Q35.5 60 33.5 64H26Q24.5 60 25.4 56Q24 44 24 28Z" fill="url(#dao)"/><path d="M27.5 25h5v4h-5z" fill="#f4ece1"/><path d="M27.5 25.6h5" stroke="#d9a05a" stroke-width=".8"/><path d="M30 30q3 4 1 8q4 2 3 6" stroke="#d9a05a" stroke-width=".6" fill="none"/><circle cx="33" cy="34" r="1" fill="#e8577a"/><circle cx="31.5" cy="41" r=".9" fill="#e8577a"/>',
-      armF: '<path d="M34.5 30Q38 42 36 50Q39 55 41 56" stroke="#f1e6d6" stroke-width="4.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="41.5" cy="56.5" r="1.9" fill="var(--skin)"/><path d="M41 58l-1 8M42 58l1 8" stroke="#6f9a4a" stroke-width="1"/><circle cx="40" cy="55" r="2.4" fill="#e8577a"/><circle cx="43.5" cy="54" r="2.2" fill="#c8283a"/><circle cx="42" cy="51.5" r="2" fill="#f7c6cf"/><circle cx="44.6" cy="57" r="1.6" fill="#fff"/>',
-      head: '<path d="M28.5 20h4v7h-4z" fill="var(--skin)"/><path d="M25 15Q25 8 31 8Q37 8 37.2 14L38.6 17.2L37.2 17.8Q37.4 21 35 22.4Q31 24 27.6 21.6Q25 19.5 25 15Z" fill="var(--skin)"/><circle cx="33.5" cy="18" r="1.6" fill="#f2a7a7" opacity=".6"/><g class="eyes"><path d="M33.4 14.8q1.4 .9 2.6 0" stroke="#2b1a18" stroke-width=".7" fill="none" stroke-linecap="round"/></g><circle cx="36" cy="19.8" r=".7" fill="#c9283a"/><path d="M24.6 16Q23 6 31 5.8Q37.6 6 37.4 12Q34 9 30.5 10.4Q28 12.5 27.4 17Q26 20 24.6 16Z" fill="#2b1a18"/><circle cx="23.4" cy="11.5" r="4" fill="#2b1a18"/><circle cx="22.6" cy="8.4" r="1.7" fill="#c8283a"/><path d="M27 6.6q4-3 9 0" stroke="#d9a05a" stroke-width="1" fill="none"/>'
-    },
-    groom: {
+  /* ===== NHÂN VẬT (nhìn nghiêng, quay sang phải; quay trái thì lật gương) =====
+     Đổi màu áo dài ở đây: 'do' (đỏ) hoặc 'trang' (trắng ngà) */
+  const GROOM_AO = 'do';
+  const BRIDE_AO = 'do';
+  const PAL = {
+    do:    { body:'url(#aored)', back:'#6e1216', armB:'#6e1216', armF:'#8e1b1f', collar:'#8e1b1f', trim:'#e3b45a', motif:'#f6c35a', ring:'#d9a05a', khan:'#8e1b1f', khanLine:'#d9a05a', pants:'#1f1c24', cloud:true },
+    trang: { body:'url(#groomW)', back:'#ddd1bf', armB:'#d8cbb7', armF:'#f6f1e8', collar:'#efe6d6', trim:'#c9a45a', motif:'#e8577a', ring:'#c9a45a', khan:'#f3ecdf', khanLine:'#c9a45a' },
+    kem:   { body:'url(#dao)', back:'#e3d2bd', armB:'#e6d6c2', armF:'#f1e6d6', collar:'#f4ece1', trim:'#d9a05a', motif:'#e8577a', ring:'#c9a45a', khan:'#f3ecdf', khanLine:'#c9a45a' },
+    lam:   { body:'url(#navy)', back:'#22375a', armB:'#22375a', armF:'#3a5781', collar:'#2c4770', trim:'#c9a45a', motif:'#f6c35a', ring:'#8fa6c6', khan:'#2c4770', khanLine:'#c9a45a' },
+    doNu:  { body:'url(#aored)', back:'#6e1216', armB:'#d98395', armF:'#ec9fae', collar:'#8e1b1f', trim:'#e3b45a', motif:'#f6c35a', ring:'#c98a3a', pants:'#f9d3dc', yoke:true, khanVan:true },
+    hong:  { body:'url(#pinkAo)', back:'#b05a6e', armB:'#b05a6e', armF:'#d98395', collar:'#d98395', trim:'#f6d9a6', motif:'#fff3d6', ring:'#f6d9a6', khan:'#d98395', khanLine:'#f6d9a6' }
+  };
+  const ring = (c, pts) => pts.map(([x,y]) => `<circle cx="${x}" cy="${y}" r="1.6" fill="none" stroke="${c}" stroke-width=".55"/>`).join('');
+  const cloud = (c, x, y) => `<path d="M${x} ${y}q1.2-2.4 3 -1q1-2.4 3.4-.6q2.2 .2 1.6 2.4M${x+1} ${y+1.6}q3 1 6.4 0" stroke="${c}" stroke-width=".55" fill="none"/>`;
+  function man(p, khan){
+    const face = '<path d="M28.6 30h4.2v7h-4.2z" fill="var(--skin)"/>'
+      + '<path d="M26.4 17.6Q33 15.6 36.4 20Q37.4 22.4 37.8 24.4L39 26.6L37.6 27.2Q37.8 29.4 36.6 30.4Q36.8 31.8 35 33Q31.6 34.6 28.6 33Q24.6 30.6 24.6 24.8Q24.6 20 26.4 17.6Z" fill="var(--skin)"/>'
+      + '<ellipse cx="28.4" cy="25" rx="1.4" ry="2" fill="#ecd0bc"/><path d="M24.8 22Q24 27 26.4 29.6L27.6 22Z" fill="#2b1a18"/>'
+      + '<path d="M33.2 21.4q1.6-.6 3 .2" stroke="#2b1a18" stroke-width=".6" fill="none"/><g class="eyes"><ellipse cx="34.8" cy="23.4" rx=".7" ry=".95" fill="#2b1a18"/></g>'
+      + '<path d="M35.6 29.6q.9.5 1.6 0" stroke="#a8484a" stroke-width=".6" fill="none"/>';
+    const top = khan
+      ? `<path d="M24.2 21.4Q23.4 11 31 10.4Q38.2 10.8 38 20.4Q31 17.8 24.2 21.4Z" fill="${p.khan}"/><path d="M24.6 19Q31 15.8 37.8 18.2M25 16.2Q31 13 37.4 15.4M26.4 13.4Q31 11.4 36 12.8" stroke="${p.khanLine}" stroke-width=".6" fill="none"/>`
+      : '<path d="M24.4 22Q23.8 12.6 31 12.2Q37.8 12.6 37.6 19.4Q33 16.6 28 18.6Q26.4 20.6 26.4 24Z" fill="#2b1a18"/>';
+    return { kind:'m', p,
       back: '',
-      taB: '<path class="ta b" d="M24 62Q19 100 15 138Q22 141 28 138Q29 100 30.5 64Z" fill="#6e1216"/>',
-      legs: ['<path d="M26 64h4.2v92H26z" fill="#efe6d8"/><path d="M25.4 156h7l.8 3h-7.8z" fill="#2b1a18"/>',
-             '<path d="M29.8 64H34v92h-4.2z" fill="#fbf6ee"/><path d="M29.2 156h7l.8 3h-7.8z" fill="#2b1a18"/>'],
-      taF: '<path class="ta f" d="M34 62Q40 100 45 138Q38 141 31 138Q30 100 28.5 64Z" fill="url(#aored)"/><g class="ta f"><path d="M31.5 133Q38 135.5 44.5 134" stroke="#d9a05a" stroke-width="1" fill="none"/><circle cx="35" cy="86" r="1.6" fill="none" stroke="#c98a3a" stroke-width=".55"/><circle cx="38" cy="106" r="1.6" fill="none" stroke="#c98a3a" stroke-width=".55"/><circle cx="40.5" cy="124" r="1.6" fill="none" stroke="#c98a3a" stroke-width=".55"/></g>',
-      armB: '<path d="M24 30Q21 46 23 60" stroke="#6e1216" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="23" cy="61.5" r="2.1" fill="var(--skin)"/>',
-      torso: '<path d="M22.5 28Q30 25 37.5 28Q38.6 46 37 64H23.5Q22 46 22.5 28Z" fill="url(#aored)"/><path d="M27 24.5h6v4.5h-6z" fill="#8e1b1f"/><path d="M27 25.2h6M27 28.3h6" stroke="#d9a05a" stroke-width=".7"/><path d="M31 29q5 1 6.5 4" stroke="#d9a05a" stroke-width=".7" fill="none"/><circle cx="33" cy="30" r=".7" fill="#d9a05a"/><circle cx="35.4" cy="31" r=".7" fill="#d9a05a"/><circle cx="37" cy="36" r=".7" fill="#d9a05a"/><circle cx="37" cy="41" r=".7" fill="#d9a05a"/><circle cx="28" cy="44" r="1.5" fill="none" stroke="#c98a3a" stroke-width=".55"/><circle cx="30" cy="54" r="1.5" fill="none" stroke="#c98a3a" stroke-width=".55"/>',
-      armF: '<path d="M36 30Q40 42 39 49Q42 52 45 52" stroke="#8e1b1f" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46" cy="52" r="2.1" fill="var(--skin)"/>',
-      head: '<path d="M28 20h4.4v6H28z" fill="var(--skin)"/><path d="M24.5 15Q24.5 7.5 31 7.5Q37.5 7.5 37.7 14L39 17.4L37.6 18Q37.8 21.4 35.3 22.8Q31 24.3 27.4 21.8Q24.5 19.6 24.5 15Z" fill="var(--skin)"/><ellipse cx="28.6" cy="15.8" rx="1.3" ry="1.8" fill="#ecd0bc"/><path d="M33.4 12.6q1.5-.7 2.8 0" stroke="#2b1a18" stroke-width=".6" fill="none"/><g class="eyes"><ellipse cx="34.6" cy="14.6" rx=".75" ry="1" fill="#2b1a18"/></g><path d="M35.4 19.8q.9.5 1.6 0" stroke="#a8484a" stroke-width=".6" fill="none"/><path d="M25 16Q23.6 11 26 9L27 17Z" fill="#2b1a18"/><path d="M23.8 12Q23.5 3.6 31 3.2Q38.4 3.6 38.2 11.6Q31 9.6 23.8 12Z" fill="#8e1b1f"/><path d="M24.4 10.4Q31 8 37.8 10M24.8 8Q31 5.6 37.2 7.6M26 5.8Q31 4 35.6 5.4" stroke="#d9a05a" stroke-width=".55" fill="none"/>'
-    }
+      taB: `<path class="ta b" d="M31 70H24Q20.6 100 17.4 128Q23 131 29 129Q29.6 100 31 70Z" fill="${p.back}"/>`,
+      legs: [`<path d="M26 70h5l.4 86h-5.6z" fill="${p.pants ? '#18151c' : '#ece3d4'}"/><path d="M24.6 155.4h7.6q1.6 0 1.6 2.8h-9.2z" fill="#2b1a18"/>`,
+             `<path d="M29.4 70h5l1 86h-5.8z" fill="${p.pants || '#faf6ee'}"/><path d="M28.8 155.4h7.8q1.6 0 1.6 2.8h-9.4z" fill="#2b1a18"/>`],
+      taF: `<path class="ta f" d="M29 70H37.4Q40 100 41.4 128Q35.8 131 30.4 129Q30.2 100 29 70Z" fill="${p.body}"/><g class="ta f"><path d="M30.6 125.6Q36 128 41 126" stroke="${p.trim}" stroke-width=".9" fill="none"/>${p.cloud ? cloud(p.ring, 33, 108) + '<path d="M30.8 121q5 2.4 10.2.4M30.8 123.4q5 2.4 10.4.4" stroke="' + p.trim + '" stroke-width=".5" fill="none"/>' : ring(p.ring, [[34,88],[36.5,104],[38.6,118]])}</g>`,
+      armB: `<path d="M26 42Q23 56 25 68" stroke="${p.armB}" stroke-width="5.2" fill="none" stroke-linecap="round"/><circle cx="25.2" cy="69.6" r="2.2" fill="var(--skin)"/>`,
+      torso: `<path d="M24.6 40Q30.6 37.6 36.6 40Q38.4 50 37.6 62L37.4 72H24Q23.2 58 24.6 40Z" fill="${p.body}"/><path d="M28.2 35.6h5.4v5h-5.4z" fill="${p.collar}"/><path d="M28.2 36.4h5.4M28.2 39.6h5.4" stroke="${p.trim}" stroke-width=".6"/><path d="M31.4 40.6q4.4 1 6 4.2" stroke="${p.trim}" stroke-width=".7" fill="none"/>`
+        + [[33.4,41.2],[35.6,42.4],[37.2,46.6],[37.4,51.4]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r=".7" fill="${p.trim}"/>`).join('') + (p.cloud ? cloud(p.ring, 28, 50) + cloud(p.ring, 31, 58) : ring(p.ring, [[28.6,52],[31.4,62]])),
+      armF: `<path d="M35 42Q38.6 54 38 66" stroke="${p.armF}" stroke-width="5.2" fill="none" stroke-linecap="round"/><circle cx="38.1" cy="67.8" r="2.2" fill="var(--skin)"/>`,
+      head: face + top };
+  }
+  function woman(p, bridal){
+    return { kind:'w', p,
+      back: (bridal && !p.khanVan) ? '<g class="veil"><path d="M24 20Q7 40 3 156Q13 160 23 156Q21 100 26 34Z" fill="#fff" opacity=".55"/><path d="M24 20Q14 42 11 130Q19 112 25 44Z" fill="#fff" opacity=".45"/></g>' : '',
+      taB: `<path class="ta b" d="M31 68Q26 68 25.6 70Q20 112 13 156Q20 160 28 157Q28.6 112 31 68Z" fill="${p.back}"/>`,
+      legs: [`<path d="M27 70h4.4l.6 87h-5.8z" fill="${p.pants ? '#f1bccb' : '#f4efe6'}"/><path d="M25.6 156.4h6.4l.8 2.4h-7.4z" fill="#c99a52"/>`,
+             `<path d="M29.6 70h4.4l1 87h-5.8z" fill="${p.pants || '#fffdf8'}"/><path d="M28.6 156.4h6.6l.8 2.4h-7.6z" fill="#d9a05a"/>`],
+      taF: `<path class="ta f" d="M28.4 68Q35 68 35.4 70Q39 110 41.6 156Q36 159 30.4 157Q30.2 110 28.4 68Z" fill="${p.body}"/><g class="ta f"><path d="M35.6 74Q39 112 40.8 152" stroke="${p.trim}" stroke-width=".6" fill="none"/>`
+        + [[37,100],[38.6,124],[39.8,142]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="1.5" fill="${p.motif}" opacity=".85"/><circle cx="${x+2}" cy="${y-2.4}" r="1" fill="${p.trim}"/><path d="M${x-1} ${y+2}q2 4 5 3" stroke="#8fae6a" stroke-width=".6" fill="none"/>`).join('') + '</g>',
+      armB: `<path d="M27 42Q24 54 25.6 66" stroke="${p.armB}" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="25.8" cy="67.4" r="1.8" fill="var(--skin)"/>`,
+      torso: `<path d="M26 40.6Q30.5 38.6 35 40.6Q37.6 44 37.2 49Q36.4 53 34.6 58Q34 62 34.8 66L35.4 70H25.6Q25 64 25.8 58Q24.6 50 26 40.6Z" fill="${p.body}"/><path d="M28.4 36.6h4.4v4.2h-4.4z" fill="${p.collar}"/><path d="M28.4 37.4h4.4" stroke="${p.trim}" stroke-width=".7"/><path d="M31 41.4q3 3 1.4 6.6q3.4 1.6 2.6 5" stroke="${p.trim}" stroke-width=".55" fill="none"/><circle cx="34" cy="45" r=".9" fill="${p.motif}"/><circle cx="32.6" cy="51" r=".8" fill="${p.motif}"/>` + (p.yoke ? '<path d="M26 40.6Q30.5 38.6 35 40.6Q36.8 43.4 37 46.6Q35.4 45 33.6 46.4Q31.6 44.6 29.4 46.6Q27.4 45.4 25.6 46.6Q25.4 43 26 40.6Z" fill="#ec9fae" opacity=".92"/><path d="M25.6 46.6Q27.4 45.4 29.4 46.6Q31.6 44.6 33.6 46.4Q35.4 45 37 46.6" stroke="#e3b45a" stroke-width=".5" fill="none"/>' : ''),
+      armF: `<path d="M34.6 42Q37.6 52 36.6 58Q39 61 41 62" stroke="${p.armF}" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="41.6" cy="62.4" r="1.8" fill="var(--skin)"/>`
+        + (bridal && !p.khanVan ? '<path d="M41 64l-1 8M42 64l1 8" stroke="#6f9a4a" stroke-width="1"/><circle cx="40.2" cy="61" r="2.4" fill="#e8577a"/><circle cx="43.6" cy="60.2" r="2.2" fill="#c8283a"/><circle cx="42" cy="57.8" r="2" fill="#f7c6cf"/><circle cx="44.6" cy="63" r="1.6" fill="#fff"/>' : ''),
+      head: '<path d="M29 31h3.8v7h-3.8z" fill="var(--skin)"/>'
+        + '<path d="M27 19Q33 17 36 21Q37 23.5 37.6 25.6L38.6 27.6L37.4 28.2Q37.6 30.2 36.4 31Q36.8 32.4 35 33.6Q32 35 29 33.6Q25.2 31.4 25 26Q25 21 27 19Z" fill="var(--skin)"/>'
+        + '<circle cx="33.2" cy="29.2" r="1.5" fill="#f2a7a7" opacity=".6"/><g class="eyes"><path d="M33.6 25.2q1.4.9 2.6 0" stroke="#2b1a18" stroke-width=".7" fill="none" stroke-linecap="round"/></g>'
+        + '<path d="M35.8 31q.8.4 1.4 0" stroke="#c9283a" stroke-width=".8" fill="none" stroke-linecap="round"/>'
+        + '<path d="M24.6 26Q23.6 16.6 31 16.4Q36.6 16.6 37 21.6Q33.6 19.4 30 20.6Q27.4 22 26.8 27.6Q25.6 29 24.6 26Z" fill="#2b1a18"/><circle cx="23" cy="25" r="4.6" fill="#2b1a18"/>'
+        + (p.khanVan ? '<ellipse cx="28.8" cy="18.6" rx="11.2" ry="6.4" transform="rotate(-16 28.8 18.6)" fill="#a7272c"/><ellipse cx="28.8" cy="18.6" rx="11.2" ry="6.4" transform="rotate(-16 28.8 18.6)" fill="none" stroke="#6e1216" stroke-width=".7"/><path d="M19.6 20.4Q28 13.6 38.4 14.6" stroke="#c8484e" stroke-width="1.6" fill="none" opacity=".7"/><path d="M24 17.2q2-2.6 4.6-1.4q1.6-2 4-.6M25.4 18.6q2.6-.6 4.4.6" stroke="#e3b45a" stroke-width=".6" fill="none"/>'
+           : bridal ? '<circle cx="21.6" cy="21.8" r="1.8" fill="#c8283a"/><circle cx="23.8" cy="21" r="1.4" fill="#f7c6cf"/><path d="M26.6 17.6q4-2.6 8.6.2" stroke="#d9a05a" stroke-width=".9" fill="none"/>' : '<circle cx="22" cy="22" r="1.4" fill="#d9a05a"/>') };
+  }
+  const P = {
+    groom:  man(PAL[GROOM_AO], false),
+    bride:  woman(PAL[BRIDE_AO === 'trang' ? 'kem' : 'doNu'], true),
+    guestM: man(PAL.lam, false),
+    guestF: woman(PAL.hong, false)
   };
 
   P.brideF = { front: `
@@ -933,28 +1044,32 @@ h1.script{font-size:clamp(50px,14vw,64px)}
           <path d="M22.6 24.6Q30 21 37.4 24.6M23 21.6Q30 18 37 21.6M24.4 18.6Q30 16 35.6 18.6" stroke="#d9a05a" stroke-width=".6" fill="none"/>
         </g>
       </g>` };
-  const ARM = {
-    bride: {c:'#f1e6d6', w:4.2, cb:'#e6d6c2', r:1.9},
-    groom: {c:'#8e1b1f', w:5, cb:'#6e1216', r:2.1}
-  };
+
+  /* dáng nhìn thẳng (trang cảm ơn) theo màu áo đã chọn */
+  if (GROOM_AO === 'trang') P.groomF.front = P.groomF.front.replace(/url\(#aored\)/g, 'url(#groomW)').replace(/#8e1b1f/g, '#f1eade').replace(/#7a1519/g, '#e2d7c5');
+  if (BRIDE_AO === 'do') P.brideF.front = P.brideF.front
+      .replace(/<path d="M30 22Q9 42[^>]*\/>/, '')
+      .replace(/url\(#dao\)/g, 'url(#aored)').replace(/#ead9c4/g, '#d98395').replace(/#f1e6d6/g, '#ec9fae').replace(/#f4ece1/g, '#8e1b1f')
+      .replace(/fill="#fff"\/><path d="M25 156h5/, 'fill="#f9d3dc"/><path d="M25 156h5')
+      .replace('<circle cx="30" cy="17.2" r="4" fill="#2b1a18"/><circle cx="33.4" cy="16.4" r="1.6" fill="#c8283a"/><path d="M25 19.6q5-3 10 0" stroke="#d9a05a" stroke-width="1" fill="none"/>',
+               '<ellipse cx="30" cy="22.4" rx="12.4" ry="5.4" fill="#a7272c" stroke="#6e1216" stroke-width=".7"/><path d="M19 22q11-6 22 0" stroke="#c8484e" stroke-width="1.6" fill="none" opacity=".7"/><path d="M25.4 21q2-2.4 4.6-1.2q1.8-1.8 4.2-.4" stroke="#e3b45a" stroke-width=".6" fill="none"/>');
+  if (GROOM_AO === 'do') P.groomF.front = P.groomF.front
+      .replace('<path d="M22.2 27Q21.6 15.6 30 15.2Q38.4 15.6 37.8 27Q30 23.4 22.2 27Z" fill="#8e1b1f"/>', '<path d="M21.8 30Q20.8 17.4 30 17Q39.2 17.4 38.2 30Q37 23.2 30 22.6Q24.4 23.4 23.4 27Z" fill="#2b1a18"/>')
+      .replace(/<path d="M22\.6 24\.6Q30 21[^>]*\/>/, '')
+      .replace('<path d="M25 84h4.6v73H25zM30.4 84H35v73h-4.6z" fill="#f4ece1"/>', '<path d="M25 84h4.6v73H25zM30.4 84H35v73h-4.6z" fill="#1f1c24"/>');
   function arm(d, col, w, hx, hy, r){ return `<path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${hx}" cy="${hy}" r="${r}" fill="var(--skin)"/>`; }
   function build(kind, flip, pose){
-    const p = Object.assign({}, P[kind]), A = ARM[kind];
-    if (P[kind].front) {} else if (pose === 'holdF')   p.armF = arm('M35 30Q40 40 46 51', A.c, A.w, 46.5, 52, A.r); /* tay thế giới: (51.45, 73.6) */
-    else if (pose === 'holdB')   p.armB = arm('M25 30Q19 40 14 53', A.cb, A.w, 13.5, 54, A.r);
-    else if (pose === 'holdLow') p.armF = arm('M35 30Q42 44 50.5 61.5', A.c, A.w, 51, 62, A.r);
-    if (p.front) return `<g class="f-walk"><g class="f-all">${p.front}</g></g>`;
-    const W = 'translate(30 0) scale(1.3 1) translate(-30 0)';
-    return `<g class="f-walk"><g class="f-all"><g${flip ? ' transform="translate(60 0) scale(-1 1)"' : ''}>
-      <g transform="translate(0 21.6) translate(30 22) scale(1.22 .86) translate(-30 -22)">${p.back}</g>
-      <g transform="translate(30 162) scale(1.3 .78) translate(-30 -162)">${p.taB}
-        <g class="leg l">${p.legs[0]}</g><g class="leg r">${p.legs[1]}</g>
-        ${p.taF}</g>
-      <g transform="translate(0 21.6)"><g class="upper">
-        <g transform="${W}"><g class="arm l">${p.armB}</g></g>
-        <g transform="${W}">${p.torso}</g>
-        <g transform="translate(31 23) scale(1.24) translate(-31 -23)"><g class="head">${p.head}</g></g>
-        <g transform="${W}"><g class="arm r">${p.armF}</g></g>
+    const src = P[kind];
+    if (src.front) return `<g class="f-walk"><g class="f-all">${src.front}</g></g>`;
+    const p = Object.assign({}, src), c = src.p, m = src.kind === 'm', w = m ? 5.2 : 4, r = m ? 2.2 : 1.8;
+    if (pose === 'holdF') p.armF = m ? arm('M35 42Q41 52 47.4 61.4', c.armF, w, 47.8, 62, r) : arm('M34.6 42Q40 52 46.8 61.6', c.armF, w, 47.2, 62.2, r);
+    if (pose === 'holdB') p.armB = m ? arm('M26 42Q20 52 13.4 62', c.armB, w, 13, 63, r) : arm('M27 42Q20 52 13.6 62', c.armB, w, 13.2, 62.8, r);
+    return `<g class="f-walk"><g class="f-all"><g${flip ? ' transform="translate(60 0) scale(-1 1)"' : ''}><g transform="translate(30 0) scale(1.34 1) translate(-30 0)">
+      ${p.back}${p.taB}
+      <g class="leg l">${p.legs[0]}</g><g class="leg r">${p.legs[1]}</g>
+      ${p.taF}
+      <g class="upper"><g class="arm l">${p.armB}</g>${p.torso}
+        <g transform="translate(31 36) scale(.86 1.14) translate(-31 -36)"><g class="head">${p.head}</g></g><g class="arm r">${p.armF}</g>
       </g></g></g></g></g>`;
   }
   document.querySelectorAll('use').forEach(u => {
@@ -980,13 +1095,16 @@ h1.script{font-size:clamp(50px,14vw,64px)}
     for (let i=0;i<10;i++) h += `<i style="left:${rnd(4,96)}%;--s:${rnd(3,7)}px;--d:${rnd(6,11)}s;--w:${rnd(0,6)}s;--x:${rnd(-40,40)}px"></i>`;
     d.innerHTML = h; pg.prepend(d);
   });
-  const cover = document.querySelector('.cover');
-  if (cover){
+  [document.querySelector('.cover'), document.querySelector('.thanks')].forEach((cover, ci) => { if (!cover) return;
     const pe = document.createElement('div'); pe.className = 'petals'; pe.setAttribute('aria-hidden','true');
     let h = '';
-    for (let i=0;i<12;i++) h += `<b style="left:${rnd(0,100)}%;--s:${rnd(7,12)}px;--d:${rnd(7,12)}s;--w:${rnd(0,7)}s;--x:${rnd(-60,60)}px"></b>`;
+    const n = ci ? 22 : 12;
+    for (let i=0;i<n;i++){
+      const kind = ci ? (i % 3 === 0 ? 'rose' : 'dao') : '';
+      h += `<b class="${kind}" style="left:${rnd(0,100)}%;--s:${rnd(ci?9:7, ci?15:12)}px;--d:${rnd(7,13)}s;--w:${rnd(0,8)}s;--x:${rnd(-70,70)}px"></b>`;
+    }
     pe.innerHTML = h; cover.appendChild(pe);
-  }
+  });
   const party = [...document.querySelectorAll('.pg')].find(p => p.dataset.n === 'Tiệc cưới');
   const art = party && party.querySelector('.art');
   if (art){
@@ -1035,7 +1153,6 @@ const io = new IntersectionObserver(es => {
   es.forEach(e => {
     if (e.isIntersecting && e.intersectionRatio > .55){
       if (opened) e.target.classList.add('in');
-      if (opened && e.target.classList.contains('thanks') && typeof fw !== 'undefined') fw.show(5, 450);
       setNav(pages.indexOf(e.target));
     } else if (!e.isIntersecting) {
       e.target.classList.remove('in');
@@ -1097,12 +1214,50 @@ function vietQR(bin, acc, note){
   return p + crc16(p);
 }
 try {
-  if (document.getElementById('qrGroom')) new QRCode(document.getElementById('qrGroom'), {text: vietQR('970436','1234567890','Mung cuoi Trinh Ha'), width:120, height:120, correctLevel: QRCode.CorrectLevel.M});
-  if (document.getElementById('qrBride')) new QRCode(document.getElementById('qrBride'), {text: vietQR('970422','0987654321','Mung cuoi Ngoc Huyen'), width:120, height:120, correctLevel: QRCode.CorrectLevel.M});
+  if (document.getElementById('qrGroom')) new QRCode(document.getElementById('qrGroom'), {text: vietQR('970432','8323041998','Mung cuoi Trinh Ha'), width:120, height:120, correctLevel: QRCode.CorrectLevel.M});
+  if (document.getElementById('qrBride')) new QRCode(document.getElementById('qrBride'), {text: vietQR('970418','4323188198','Mung cuoi Ngoc Huyen'), width:120, height:120, correctLevel: QRCode.CorrectLevel.M});
 } catch(e){}
 
 
 
+
+
+/* ===== bìa: chú rể ra đón cô dâu rồi quay lại dắt về ===== */
+(function(){
+  const B1 = document.getElementById('cvB1'), B2 = document.getElementById('cvB2'),
+        G1 = document.getElementById('cvG1'), G2 = document.getElementById('cvG2');
+  if (!B1 || !B2 || !G1 || !G2) return;
+  const page = B1.closest(".pg"), CX = 217.2, IN = 150, OUT = 30, T = 14000;
+  const ease = t => t < .5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2) / 2;
+  const seg = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
+  const gT = (tx, sx) => `translate(${tx} 0) translate(${CX} 0) scale(${sx} 1) translate(${-CX} 0)`;
+  function set(el, op, tr, walk){ el.setAttribute('opacity', op.toFixed(3)); el.setAttribute('transform', tr || ''); el.classList.toggle('walking', !!walk); }
+  function pose(t){
+    const fadeIn = seg(t, 0, 500), fadeOut = 1 - seg(t, 12800, 13500);
+    if (t < 4000){                                   /* chú rể đi vào, quay mặt sang trái */
+      const w = ease(seg(t, 400, 3400));
+      const sx = t < 3700 ? -1 : -Math.cos(Math.PI * seg(t, 3700, 4300));
+      set(B1, fadeIn, '', false); set(B2, 0, '', false);
+      set(G1, Math.min(fadeIn, 1), gT(IN * (1 - w), sx), t > 400 && t < 3400); set(G2, 0, '', false);
+      return;
+    }
+    if (t < 4600){                                   /* nửa sau của cú quay, nắm tay */
+      const sx = -Math.cos(Math.PI * seg(t, 3700, 4300));
+      set(G1, 0, '', false); set(G2, 1, gT(0, Math.max(sx, .001)), false);
+      const hold = t >= 4300; set(B1, hold ? 0 : 1, '', false); set(B2, hold ? 1 : 0, '', false);
+      return;
+    }
+    const m = ease(seg(t, 4600, 8600)) * OUT, walk = t < 8600;   /* cùng nhau đi về bên phải */
+    set(B1, 0, '', false); set(G1, 0, '', false);
+    set(B2, fadeOut, `translate(${m} 0)`, walk); set(G2, fadeOut, gT(m, 1), walk);
+  }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches){ pose(9000); return; }
+  let t0 = performance.now();
+  (function frame(now){
+    if (page && page.classList.contains('in')) pose((now - t0) % T); else { t0 = now; pose(0); }
+    requestAnimationFrame(frame);
+  })(performance.now());
+})();
 
 /* ===== đoàn rước kiệu đi theo dốc cầu ===== */
 (function(){
@@ -1137,9 +1292,10 @@ try {
    Dán link Google Maps (bấm Chia sẻ trên Google Maps → Sao chép đường liên kết) vào từng dòng.
    Để trống thì nút sẽ tự tìm theo địa chỉ ghi trên thiệp. */
 const MAPS = {
-  trai: '',   // nhà trai
-  gai:  '',   // nhà gái
-  tiec: ''    // nơi tổ chức tiệc
+  trai: 'https://maps.app.goo.gl/hgiCGTHa3fph1KP1A',   // nhà trai
+  gai:  'https://maps.app.goo.gl/6RVadVdRZVd3rNkN7',   // nhà gái
+  tiecTrai: 'https://maps.app.goo.gl/hgiCGTHa3fph1KP1A',   // tiệc nhà trai
+  tiecGai:  'https://maps.app.goo.gl/6RVadVdRZVd3rNkN7'    // tiệc nhà gái
 };
 document.querySelectorAll('.maplink').forEach(a => {
   const link = MAPS[a.dataset.map];
@@ -1358,7 +1514,6 @@ function openDoor(){
   setTimeout(() => door.classList.add('gone'), 1700);
 }
 door.dataset.ok = '1';
-setTimeout(() => fw.show(8, 380, true), 300);
 door.addEventListener('click', openDoor);
 door.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openDoor(); } });
 }
