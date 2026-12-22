@@ -1384,6 +1384,19 @@ document.querySelectorAll('.maplink').forEach(a => {
    Đưa ảnh vào thư mục album/ trong repo rồi sửa danh sách dưới đây.
    Bốn ảnh đầu hiện ở hàng ảnh nhỏ, nút "Xem thêm ảnh" mở toàn bộ. */
 const ALBUM = ['album/1.jpg','album/2.jpg','album/3.jpg','album/4.jpg','album/5.jpg','album/6.jpg','album/7.jpg','album/8.jpg'];
+/* thiếu file .jpg thì tự thử .jpeg, .png, .JPG, .PNG */
+function altSrc(src){ const b = src.replace(/\.[a-z]+$/i, ''); return ['.jpeg','.png','.JPG','.PNG','.webp'].map(e => b + e).filter(x => x !== src); }
+/* ===== ẢNH CƯỚI (trang "Ngày chung đôi") =====
+   Đặt file anh-cuoi.jpg (hoặc .png) cùng chỗ với index.html là tự hiện */
+const ANH_CUOI = 'anh-cuoi.jpg';
+(function(){
+  const box = document.querySelector('[data-n="Ảnh cưới"] .photo > div'); if (!box) return;
+  const im = new Image(), alts = altSrc(ANH_CUOI); let k = 0;
+  im.alt = 'Ảnh cưới'; im.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block';
+  im.onload = () => { box.textContent = ''; box.style.background = 'none'; box.appendChild(im); };
+  im.onerror = () => { if (k < alts.length) im.src = alts[k++]; };
+  im.src = ANH_CUOI;
+})();
 (function(){
   const main = document.getElementById('albMain'), thumbs = document.getElementById('albThumbs');
   if (!main || !thumbs) return;
@@ -1393,7 +1406,8 @@ const ALBUM = ['album/1.jpg','album/2.jpg','album/3.jpg','album/4.jpg','album/5.
     if (!src) return ph;
     const im = new Image(); im.src = src; im.alt = 'Ảnh cưới ' + (i+1); im.loading = 'lazy';
     if (cls) im.className = cls;
-    im.onerror = () => { const d = document.createElement('div'); d.innerHTML = ph; im.replaceWith(d.firstChild); };
+    const alts = altSrc(src); let k = 0;
+    im.onerror = () => { if (k < alts.length) { im.src = alts[k++]; return; } const d = document.createElement('div'); d.innerHTML = ph; im.replaceWith(d.firstChild); };
     return im;
   };
   const put = (box, node) => typeof node === 'string' ? box.insertAdjacentHTML('beforeend', node) : box.appendChild(node);
