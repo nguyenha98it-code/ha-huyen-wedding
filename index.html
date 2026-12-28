@@ -128,7 +128,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .cover .foot h2{color:#fbeee6;font-style:italic;margin-top:6px}
 
 /* ===== ảnh ===== */
-.photo{width:min(90vw,460px,calc((100vh - 340px) * .75));width:min(90vw,460px,calc((100dvh - 340px) * .75));aspect-ratio:3/4;background:var(--cream);padding:10px;box-shadow:0 10px 24px var(--shadow);transform:rotate(-1.5deg)}
+.photo{width:min(90vw,calc(var(--cw,100vw) - 40px),520px,calc((100vh - 245px) * .75));width:min(90vw,calc(var(--cw,100vw) - 40px),520px,calc((100dvh - 245px) * .75));aspect-ratio:3/4;background:var(--cream);padding:10px;box-shadow:0 10px 24px var(--shadow);transform:rotate(-1.5deg)}
 .photo div{width:100%;height:100%;display:grid;place-items:center;color:#f7e6dc;font-style:italic;font-size:18px;
   background:radial-gradient(circle at 30% 30%,#c0484e,transparent 55%),radial-gradient(circle at 75% 75%,#d9a77a,transparent 60%),linear-gradient(160deg,#7c1b20,#3c1012)}
 .names-it{font-style:italic;color:var(--red);font-size:clamp(30px,9vw,40px);font-weight:300;margin-top:18px;line-height:1.1}
@@ -354,7 +354,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 @keyframes steam{0%{opacity:0;transform:translateY(4px)}40%{opacity:.8}100%{opacity:0;transform:translateY(-8px)}}
 
 /* ===== album ===== */
-.albpg{--aw:min(76vw,320px,calc((100vh - 370px) / 1.5));--aw:min(76vw,320px,calc((100dvh - 370px) / 1.5))}
+.albpg{--aw:min(86vw,420px,calc((100vh - 250px) / 1.5));--aw:min(86vw,420px,calc((100dvh - 250px) / 1.5));--aw:min(76vw,320px,calc((100dvh - 370px) / 1.5))}
 .albpg .wrap{margin-block:auto}
 .albpg h2{margin-bottom:2px}
 .albmain{cursor:pointer;position:relative;width:var(--aw);aspect-ratio:4/5;margin-top:16px;perspective:2200px;background:#5e3620;padding:8px;box-shadow:0 12px 26px var(--shadow)}
@@ -484,6 +484,21 @@ h1.script{font-size:clamp(50px,14vw,64px)}
 .banq .bwrap{position:relative;width:min(100%,560px);margin:0 auto}.banq .bwrap img{width:100%!important;max-height:none!important}
 .banq .chair{transform-box:fill-box;transform-origin:50% 100%;animation:chairIn .7s cubic-bezier(.2,.8,.2,1) both}.banq .chair:nth-child(2){animation-delay:.12s}.banq .chair:nth-child(3){animation-delay:.24s}.banq .chair:nth-child(4){animation-delay:.36s}@keyframes chairIn{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
 [data-n="Thời gian & địa điểm"] .art svg{max-height:40vh}
+
+/* máy tính bảng: thiệp rộng theo chiều cao màn hình, tranh to lấp khoảng trống */
+@media (min-width:620px){
+  :root{--cw:min(100vw,62vh,720px)}
+  #book,#door,#bar{left:calc(50% - var(--cw) / 2)!important;right:calc(50% - var(--cw) / 2)!important}
+  .art{max-width:none!important}
+  .art svg{width:100%!important}
+  .banq .bwrap{width:100%!important;max-width:none!important}
+  .banq img{max-height:none!important}
+}
+@media (min-width:620px) and (min-height:900px){
+  .pg .wrap{max-width:560px}
+  .pg h2{font-size:clamp(40px,5vh,56px)}
+}
+
 </style>
 <noscript><style>.write{clip-path:none!important}#door{display:none}.split .ch,.rv,.fromL,.fromR,.drop,.rise{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
 </head>
